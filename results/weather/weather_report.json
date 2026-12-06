@@ -1,0 +1,122 @@
+{
+  "pipeline": "sprint7_weather",
+  "source": {
+    "source": "NOAA/NCEI Daily Summaries (GHCN-Daily)",
+    "api_url": "https://www.ncei.noaa.gov/access/services/data/v1",
+    "station_id": "USW00094728",
+    "station_name": "NY CITY CENTRAL PARK, NY US",
+    "station_latitude": 40.77898,
+    "station_longitude": -73.96925,
+    "period": {
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+    },
+    "requested_data_types": [
+      "TAVG",
+      "TMAX",
+      "TMIN",
+      "PRCP"
+    ],
+    "requested_units": "metric",
+    "temperature_unit": "degrees Celsius",
+    "precipitation_unit": "millimetres",
+    "retrieval_method": "HTTPS GET to NOAA NCEI Access Data Service; JSON response cached locally",
+    "retrieved_at_utc": "2026-12-06T17:15:00.526402+00:00",
+    "http_status": 200,
+    "from_cache": true,
+    "raw_cache": "./results/weather/noaa_daily_summaries_2024.json"
+  },
+  "coverage": {
+    "taxi_days": 366,
+    "weather_days": 366,
+    "joined_days": 366,
+    "weather_only_days": 0,
+    "taxi_only_days": 0,
+    "join_coverage_pct": 100.0
+  },
+  "weather_observation_count": 366,
+  "taxi_demand_total": 41169664,
+  "weather_date_range": {
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+  },
+  "analysis": {
+    "missing_values": {
+      "demand": 0,
+      "mean_temperature_c": 0,
+      "precipitation_mm": 0,
+      "rainy_day": 0
+    },
+    "complete_analysis_days": 366,
+    "rainy_day_definition": "PRCP > 0 mm",
+    "overall_rain_summary": [
+      {
+        "rainy_day": false,
+        "days": 241,
+        "average_demand": 112596.87966804979,
+        "median_demand": 111714.0,
+        "average_temperature_c": 14.820954356846473,
+        "average_precipitation_mm": 0.0
+      },
+      {
+        "rainy_day": true,
+        "days": 125,
+        "average_demand": 112270.528,
+        "median_demand": 112652.0,
+        "average_temperature_c": 13.6692,
+        "average_precipitation_mm": 9.424
+      }
+    ],
+    "correlations": {
+      "demand_temperature_pearson": -0.02479641603912744,
+      "demand_precipitation_pearson": 0.04566530657515535
+    },
+    "descriptive_warning": "These are observational associations and do not establish causation; weekday/weekend composition and other factors may confound them."
+  },
+  "visualizations": {
+    "demand_weather_timeseries": "./results/weather/figures/demand_weather_timeseries.json",
+    "demand_by_rain_and_day_type": "./results/weather/figures/demand_by_rain_and_day_type.json"
+  },
+  "limitations": [
+    "Central Park is one NYC station and may not represent every borough or neighborhood.",
+    "Daily mean temperature is derived as the arithmetic mean of TMAX and TMIN because TAVG was not returned in this request.",
+    "Rain is defined as PRCP greater than 0 mm; intensity, snow, wind, and within-day timing are not modeled.",
+    "Associations are descriptive and do not establish causal weather effects on taxi demand."
+  ],
+  "artifacts": {
+    "weather_csv": "./results/weather/weather_daily_2024.csv",
+    "joined_csv": "./results/weather/taxi_demand_weather_2024.csv",
+    "group_summary_csv": "./results/weather/rain_day_type_summary.csv",
+    "raw_noaa_json": "./results/weather/noaa_daily_summaries_2024.json"
+  },
+  "resource_usage": {
+    "wall_time_seconds": 1.5902349579992006,
+    "max_rss_mb_process": 1723.5625,
+    "start_resource_budget": {
+      "project_disk_usage_bytes": 3426359843,
+      "project_disk_usage_gib": 3.1910462705418468,
+      "project_disk_budget_bytes": 16106127360,
+      "project_disk_budget_gib": 15.0,
+      "filesystem_free_bytes": 47761141760,
+      "filesystem_free_gib": 44.48102951049805,
+      "duckdb_memory_limit": "3GB",
+      "duckdb_temp_directory_limit_bytes": 5368709120,
+      "duckdb_temp_directory_limit": "5GB"
+    },
+    "end_resource_budget": {
+      "project_disk_usage_bytes": 3426359843,
+      "project_disk_usage_gib": 3.1910462705418468,
+      "project_disk_budget_bytes": 16106127360,
+      "project_disk_budget_gib": 15.0,
+      "filesystem_free_bytes": 47761141760,
+      "filesystem_free_gib": 44.48102951049805,
+      "duckdb_memory_limit": "3GB",
+      "duckdb_temp_directory_limit_bytes": 5368709120,
+      "duckdb_temp_directory_limit": "5GB"
+    },
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit": "5GB",
+    "temporary_directory_bytes": 0
+  },
+  "status": "PASS"
+}

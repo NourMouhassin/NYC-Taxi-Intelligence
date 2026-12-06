@@ -1,0 +1,353 @@
+{
+  "random_seed": 2024,
+  "duckdb_threads": 2,
+  "feature_whitelist": [
+    "PULocationID",
+    "DOLocationID",
+    "pickup_hour",
+    "pickup_weekday",
+    "pickup_month",
+    "is_weekend",
+    "pickup_hour_sin",
+    "pickup_hour_cos",
+    "pickup_weekday_sin",
+    "pickup_weekday_cos",
+    "pickup_month_sin",
+    "pickup_month_cos",
+    "centroid_distance_km"
+  ],
+  "categorical_features": [
+    "PULocationID",
+    "DOLocationID"
+  ],
+  "numeric_features": [
+    "pickup_hour",
+    "pickup_weekday",
+    "pickup_month",
+    "is_weekend",
+    "pickup_hour_sin",
+    "pickup_hour_cos",
+    "pickup_weekday_sin",
+    "pickup_weekday_cos",
+    "pickup_month_sin",
+    "pickup_month_cos",
+    "centroid_distance_km"
+  ],
+  "prohibited_feature_categories": [
+    "Airport_fee",
+    "RatecodeID",
+    "average_speed_kmh",
+    "congestion_surcharge",
+    "demand_eligible",
+    "dropoff_timestamp",
+    "extra",
+    "fare_amount",
+    "fare_per_mile",
+    "fare_prediction_eligible",
+    "improvement_surcharge",
+    "mta_tax",
+    "passenger_count",
+    "payment_type",
+    "revenue_eligible",
+    "spatial_eligible",
+    "tip_amount",
+    "tip_percentage",
+    "tolls_amount",
+    "total_amount",
+    "tpep_dropoff_datetime",
+    "trip_distance",
+    "trip_distance_km",
+    "trip_duration_minutes",
+    "valid_pickup_2024"
+  ],
+  "candidate_configurations": [
+    {
+      "model_family": "DummyRegressor",
+      "candidate_id": "mean",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 11.736442897215998,
+        "rmse": 18.21635946254876,
+        "r2": -0.001838044093426472,
+        "median_absolute_error": 8.9365004,
+        "mean_signed_error": -0.7802626000000007,
+        "improvement_over_baseline_pct": 0.0
+      },
+      "fit_time_seconds": 0.00043404200187069364,
+      "validation_prediction_time_seconds": 4.462500146473758e-05,
+      "model_size_bytes": 6157,
+      "configuration": {
+        "model_family": "DummyRegressor",
+        "candidate_id": "mean",
+        "strategy": "mean"
+      }
+    },
+    {
+      "model_family": "Ridge",
+      "candidate_id": "alpha_1",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 4.266365439241029,
+        "rmse": 8.031906410313578,
+        "r2": 0.8052346825184589,
+        "median_absolute_error": 3.0425809860229496,
+        "mean_signed_error": 0.4525831642456055,
+        "improvement_over_baseline_pct": 63.648564760170615
+      },
+      "fit_time_seconds": 0.12834758299868554,
+      "validation_prediction_time_seconds": 0.003245040999900084,
+      "model_size_bytes": 8344,
+      "configuration": {
+        "model_family": "Ridge",
+        "candidate_id": "alpha_1",
+        "alpha": 1.0,
+        "solver": "lsqr"
+      }
+    },
+    {
+      "model_family": "Ridge",
+      "candidate_id": "alpha_10",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 4.261943487459564,
+        "rmse": 8.03252491229528,
+        "r2": 0.8052046853131059,
+        "median_absolute_error": 3.0373208045959466,
+        "mean_signed_error": 0.44214778931808474,
+        "improvement_over_baseline_pct": 63.68624186404435
+      },
+      "fit_time_seconds": 0.12897095899825217,
+      "validation_prediction_time_seconds": 0.0005337080001481809,
+      "model_size_bytes": 8344,
+      "configuration": {
+        "model_family": "Ridge",
+        "candidate_id": "alpha_10",
+        "alpha": 10.0,
+        "solver": "lsqr"
+      }
+    },
+    {
+      "model_family": "RandomForestRegressor",
+      "candidate_id": "compact",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 3.8397066779264297,
+        "rmse": 7.902640527221779,
+        "r2": 0.81145335925705,
+        "median_absolute_error": 2.511340050006817,
+        "mean_signed_error": -0.4356537465398862,
+        "improvement_over_baseline_pct": 67.28389758674457
+      },
+      "fit_time_seconds": 13.29361129100289,
+      "validation_prediction_time_seconds": 0.05135070799951791,
+      "model_size_bytes": 4498674,
+      "configuration": {
+        "model_family": "RandomForestRegressor",
+        "candidate_id": "compact",
+        "n_estimators": 30,
+        "max_depth": 12,
+        "min_samples_leaf": 2,
+        "max_features": 0.7
+      }
+    },
+    {
+      "model_family": "RandomForestRegressor",
+      "candidate_id": "deeper",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 3.7618367562667885,
+        "rmse": 7.8185811306129125,
+        "r2": 0.8154431204677791,
+        "median_absolute_error": 2.4388225036938254,
+        "mean_signed_error": -0.32885420940558135,
+        "improvement_over_baseline_pct": 67.94738585437045
+      },
+      "fit_time_seconds": 34.67621237500134,
+      "validation_prediction_time_seconds": 0.07393812499867636,
+      "model_size_bytes": 20468577,
+      "configuration": {
+        "model_family": "RandomForestRegressor",
+        "candidate_id": "deeper",
+        "n_estimators": 40,
+        "max_depth": 16,
+        "min_samples_leaf": 2,
+        "max_features": 0.7
+      }
+    },
+    {
+      "model_family": "XGBRegressor",
+      "candidate_id": "hist_depth4",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 3.991870883686829,
+        "rmse": 7.90893611926292,
+        "r2": 0.8111528304552891,
+        "median_absolute_error": 2.6321504592895506,
+        "mean_signed_error": -0.28515076466369627,
+        "improvement_over_baseline_pct": 65.98738716111556
+      },
+      "fit_time_seconds": 63.670699457998126,
+      "validation_prediction_time_seconds": 0.029823333999956958,
+      "model_size_bytes": 139467,
+      "configuration": {
+        "model_family": "XGBRegressor",
+        "candidate_id": "hist_depth4",
+        "n_estimators": 80,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "max_bin": 32,
+        "early_stopping_rounds": 12
+      }
+    },
+    {
+      "model_family": "XGBRegressor",
+      "candidate_id": "hist_depth5",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 3.9174839953796385,
+        "rmse": 7.833354252020969,
+        "r2": 0.8147450252583662,
+        "median_absolute_error": 2.5709813117980946,
+        "mean_signed_error": -0.1960196895103454,
+        "improvement_over_baseline_pct": 66.62119835040559
+      },
+      "fit_time_seconds": 98.22430608300056,
+      "validation_prediction_time_seconds": 0.06293879199802177,
+      "model_size_bytes": 284716,
+      "configuration": {
+        "model_family": "XGBRegressor",
+        "candidate_id": "hist_depth5",
+        "n_estimators": 120,
+        "max_depth": 5,
+        "learning_rate": 0.08,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "max_bin": 32,
+        "early_stopping_rounds": 12
+      }
+    }
+  ],
+  "selected_family_configurations": [
+    {
+      "model_family": "DummyRegressor",
+      "candidate_id": "mean",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 11.736442897215998,
+        "rmse": 18.21635946254876,
+        "r2": -0.001838044093426472,
+        "median_absolute_error": 8.9365004,
+        "mean_signed_error": -0.7802626000000007,
+        "improvement_over_baseline_pct": 0.0
+      },
+      "fit_time_seconds": 0.00043404200187069364,
+      "validation_prediction_time_seconds": 4.462500146473758e-05,
+      "model_size_bytes": 6157,
+      "configuration": {
+        "model_family": "DummyRegressor",
+        "candidate_id": "mean",
+        "strategy": "mean"
+      },
+      "selected_candidate_for_family": true
+    },
+    {
+      "model_family": "Ridge",
+      "candidate_id": "alpha_10",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 4.261943487459564,
+        "rmse": 8.03252491229528,
+        "r2": 0.8052046853131059,
+        "median_absolute_error": 3.0373208045959466,
+        "mean_signed_error": 0.44214778931808474,
+        "improvement_over_baseline_pct": 63.68624186404435
+      },
+      "fit_time_seconds": 0.12897095899825217,
+      "validation_prediction_time_seconds": 0.0005337080001481809,
+      "model_size_bytes": 8344,
+      "configuration": {
+        "model_family": "Ridge",
+        "candidate_id": "alpha_10",
+        "alpha": 10.0,
+        "solver": "lsqr"
+      },
+      "selected_candidate_for_family": true
+    },
+    {
+      "model_family": "RandomForestRegressor",
+      "candidate_id": "deeper",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 3.7618367562667885,
+        "rmse": 7.8185811306129125,
+        "r2": 0.8154431204677791,
+        "median_absolute_error": 2.4388225036938254,
+        "mean_signed_error": -0.32885420940558135,
+        "improvement_over_baseline_pct": 67.94738585437045
+      },
+      "fit_time_seconds": 34.67621237500134,
+      "validation_prediction_time_seconds": 0.07393812499867636,
+      "model_size_bytes": 20468577,
+      "configuration": {
+        "model_family": "RandomForestRegressor",
+        "candidate_id": "deeper",
+        "n_estimators": 40,
+        "max_depth": 16,
+        "min_samples_leaf": 2,
+        "max_features": 0.7
+      },
+      "selected_candidate_for_family": true
+    },
+    {
+      "model_family": "XGBRegressor",
+      "candidate_id": "hist_depth5",
+      "validation_metrics": {
+        "sample_count": 50000,
+        "mae": 3.9174839953796385,
+        "rmse": 7.833354252020969,
+        "r2": 0.8147450252583662,
+        "median_absolute_error": 2.5709813117980946,
+        "mean_signed_error": -0.1960196895103454,
+        "improvement_over_baseline_pct": 66.62119835040559
+      },
+      "fit_time_seconds": 98.22430608300056,
+      "validation_prediction_time_seconds": 0.06293879199802177,
+      "model_size_bytes": 284716,
+      "configuration": {
+        "model_family": "XGBRegressor",
+        "candidate_id": "hist_depth5",
+        "n_estimators": 120,
+        "max_depth": 5,
+        "learning_rate": 0.08,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "max_bin": 32,
+        "early_stopping_rounds": 12
+      },
+      "selected_candidate_for_family": true
+    }
+  ],
+  "selection": {
+    "family_validation_mae": {
+      "DummyRegressor": 11.736442897215998,
+      "Ridge": 4.261943487459564,
+      "RandomForestRegressor": 3.7618367562667885,
+      "XGBRegressor": 3.9174839953796385
+    },
+    "selected_model_family": "RandomForestRegressor",
+    "selected_candidate_id": "deeper",
+    "selection_metric": "validation MAE",
+    "selection_rule": "Minimum validation MAE across the fitted candidate winners; the final test set was not used for selection.",
+    "baseline_validation_mae": 11.736442897215998
+  },
+  "preprocessing": {
+    "categorical": "SimpleImputer most_frequent then OneHotEncoder(handle_unknown=ignore)",
+    "numeric": "SimpleImputer median with missing indicators then StandardScaler",
+    "fit_scope": "Training sample only; validation and test are transform-only."
+  }
+}

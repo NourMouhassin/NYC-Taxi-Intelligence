@@ -1,0 +1,555 @@
+{
+  "report_name": "Sprint 2 raw data profile and quality report",
+  "generated_at_utc": "2026-12-06T17:14:07.628098+00:00",
+  "raw_data": {
+    "row_count_exact": 41169720,
+    "column_count": 19,
+    "columns": [
+      "VendorID",
+      "tpep_pickup_datetime",
+      "tpep_dropoff_datetime",
+      "passenger_count",
+      "trip_distance",
+      "RatecodeID",
+      "store_and_fwd_flag",
+      "PULocationID",
+      "DOLocationID",
+      "payment_type",
+      "fare_amount",
+      "extra",
+      "mta_tax",
+      "tip_amount",
+      "tolls_amount",
+      "improvement_surcharge",
+      "total_amount",
+      "congestion_surcharge",
+      "Airport_fee"
+    ],
+    "monthly_counts_exact": [
+      {
+        "source_file_month": 1,
+        "row_count": 2964624,
+        "valid_pickup_2024_rows": 2964609.0
+      },
+      {
+        "source_file_month": 2,
+        "row_count": 3007526,
+        "valid_pickup_2024_rows": 3007524.0
+      },
+      {
+        "source_file_month": 3,
+        "row_count": 3582628,
+        "valid_pickup_2024_rows": 3582626.0
+      },
+      {
+        "source_file_month": 4,
+        "row_count": 3514289,
+        "valid_pickup_2024_rows": 3514285.0
+      },
+      {
+        "source_file_month": 5,
+        "row_count": 3723833,
+        "valid_pickup_2024_rows": 3723826.0
+      },
+      {
+        "source_file_month": 6,
+        "row_count": 3539193,
+        "valid_pickup_2024_rows": 3539187.0
+      },
+      {
+        "source_file_month": 7,
+        "row_count": 3076903,
+        "valid_pickup_2024_rows": 3076900.0
+      },
+      {
+        "source_file_month": 8,
+        "row_count": 2979183,
+        "valid_pickup_2024_rows": 2979181.0
+      },
+      {
+        "source_file_month": 9,
+        "row_count": 3633030,
+        "valid_pickup_2024_rows": 3633027.0
+      },
+      {
+        "source_file_month": 10,
+        "row_count": 3833771,
+        "valid_pickup_2024_rows": 3833770.0
+      },
+      {
+        "source_file_month": 11,
+        "row_count": 3646369,
+        "valid_pickup_2024_rows": 3646366.0
+      },
+      {
+        "source_file_month": 12,
+        "row_count": 3668371,
+        "valid_pickup_2024_rows": 3668363.0
+      }
+    ],
+    "temporal_coverage_exact": {
+      "min_pickup_datetime": "2002-12-31T16:46:07",
+      "max_pickup_datetime": "2026-06-26T23:53:12",
+      "min_dropoff_datetime": "2002-12-31T17:24:07",
+      "max_dropoff_datetime": "2026-06-27T20:59:10",
+      "min_valid_pickup_datetime": "2024-01-01T00:00:00",
+      "max_valid_pickup_datetime": "2024-12-31T23:59:58"
+    },
+    "profile_source": "raw columns retained in monthly compressed feature partitions; row counts cross-checked against raw Parquet metadata",
+    "raw_files_unchanged": true
+  },
+  "missing_values": {
+    "method": "exact DuckDB COUNT(column) over all raw rows",
+    "file": "results/missing_values.csv"
+  },
+  "distinct_counts": {
+    "exact_columns": [
+      "DOLocationID",
+      "PULocationID",
+      "RatecodeID",
+      "VendorID",
+      "dropoff_borough",
+      "payment_type",
+      "pickup_borough",
+      "store_and_fwd_flag"
+    ],
+    "approximate_columns": [
+      "Airport_fee",
+      "congestion_surcharge",
+      "extra",
+      "fare_amount",
+      "improvement_surcharge",
+      "mta_tax",
+      "passenger_count",
+      "tip_amount",
+      "tolls_amount",
+      "total_amount",
+      "tpep_dropoff_datetime",
+      "tpep_pickup_datetime",
+      "trip_distance"
+    ],
+    "method": "exact COUNT(DISTINCT) for low-cardinality categorical/location fields; APPROX_COUNT_DISTINCT for other raw fields"
+  },
+  "numerical_summary": {
+    "file": "results/numerical_summary.csv",
+    "means_std_min_max": "exact DuckDB aggregates",
+    "quantiles": "approximate DuckDB APPROX_QUANTILE"
+  },
+  "categorical_summary": {
+    "file": "results/categorical_summary.csv",
+    "method": "exact DuckDB GROUP BY frequencies"
+  },
+  "anomaly_counts_independent": {
+    "pickup_outside_2024": 56,
+    "missing_essential_fields": 0,
+    "dropoff_before_pickup": 1575,
+    "nonpositive_distance": 776305,
+    "nonpositive_duration": 13510,
+    "negative_fare": 731024,
+    "implausible_distance": 1613,
+    "implausible_duration": 25349,
+    "implausible_speed": 13630,
+    "invalid_passenger_count": 401390,
+    "unknown_pickup_zone": 122200,
+    "unknown_dropoff_zone": 186355
+  },
+  "cleaning_audit": {
+    "file": "results/cleaning_audit.csv",
+    "counts_are_overlapping": true,
+    "sequential_remaining_is_audit_only": true,
+    "records": [
+      {
+        "rule_name": "pickup_outside_2024",
+        "description": "Pickup timestamp is missing or outside the nominal 2024 calendar year.",
+        "affected_records_independent": 56,
+        "affected_percentage_independent": 0.0001360223,
+        "records_remaining_after_sequential_rule": 41169664,
+        "justification": "Exclude from calendar-year demand analyses; preserve for raw audit and source investigation.",
+        "applicable_analysis": "year-bounded demand, revenue, fare prediction, and temporal plots",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "missing_essential_fields",
+        "description": "At least one essential timestamp, location, distance, fare, or total field is missing.",
+        "affected_records_independent": 0,
+        "affected_percentage_independent": 0.0,
+        "records_remaining_after_sequential_rule": 41169664,
+        "justification": "Exclude only from analyses that require the missing field; do not globally delete the row.",
+        "applicable_analysis": "analysis-specific; especially fare and spatial joins",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "dropoff_before_pickup",
+        "description": "Dropoff timestamp precedes pickup timestamp.",
+        "affected_records_independent": 1575,
+        "affected_percentage_independent": 0.0038256272,
+        "records_remaining_after_sequential_rule": 41168089,
+        "justification": "Exclude from duration and fare-prediction eligibility because duration is not physically valid.",
+        "applicable_analysis": "duration and fare prediction",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "nonpositive_distance",
+        "description": "Trip distance is zero or negative.",
+        "affected_records_independent": 776305,
+        "affected_percentage_independent": 1.885621277,
+        "records_remaining_after_sequential_rule": 40391786,
+        "justification": "Flag rather than globally remove; zero distance can represent a legitimate pickup or an aborted trip.",
+        "applicable_analysis": "distance-based speed and fare prediction eligibility",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "nonpositive_duration",
+        "description": "Calculated trip duration is zero or negative.",
+        "affected_records_independent": 13510,
+        "affected_percentage_independent": 0.0328153798,
+        "records_remaining_after_sequential_rule": 40390973,
+        "justification": "Exclude from duration and speed metrics while preserving the original row.",
+        "applicable_analysis": "duration, speed, and fare prediction eligibility",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "negative_fare",
+        "description": "Fare amount is negative.",
+        "affected_records_independent": 731024,
+        "affected_percentage_independent": 1.7756351027,
+        "records_remaining_after_sequential_rule": 39715309,
+        "justification": "Treat as a refund, reversal, or correction candidate; retain for revenue-quality analysis rather than silently deleting it.",
+        "applicable_analysis": "refund/reversal and revenue-quality analysis",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "implausible_distance",
+        "description": "Trip distance exceeds 100 miles.",
+        "affected_records_independent": 1613,
+        "affected_percentage_independent": 0.003917928,
+        "records_remaining_after_sequential_rule": 39713800,
+        "justification": "Use as a conservative analysis flag for NYC taxi trips; threshold is not a claim that every long trip is invalid.",
+        "applicable_analysis": "distance, speed, and fare prediction eligibility",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "implausible_duration",
+        "description": "Positive trip duration exceeds 180 minutes.",
+        "affected_records_independent": 25349,
+        "affected_percentage_independent": 0.0615719514,
+        "records_remaining_after_sequential_rule": 39689276,
+        "justification": "Use as a conservative outlier flag for trip-level modeling; retain the row for audit.",
+        "applicable_analysis": "duration and fare prediction eligibility",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "implausible_speed",
+        "description": "Calculated average speed exceeds 120 km/h or is negative.",
+        "affected_records_independent": 13630,
+        "affected_percentage_independent": 0.0331068562,
+        "records_remaining_after_sequential_rule": 39676909,
+        "justification": "Exclude from speed-sensitive modeling while keeping the valid source fields available.",
+        "applicable_analysis": "speed and fare prediction eligibility",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "invalid_passenger_count",
+        "description": "Non-null passenger count is zero, negative, or greater than eight.",
+        "affected_records_independent": 401390,
+        "affected_percentage_independent": 0.9749641241,
+        "records_remaining_after_sequential_rule": 39294289,
+        "justification": "Flag implausible reported values; missing passenger counts are reported separately and are not treated as invalid.",
+        "applicable_analysis": "passenger distributions and models using passenger count",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "unknown_pickup_zone",
+        "description": "Pickup LocationID is not present in the official lookup table.",
+        "affected_records_independent": 122200,
+        "affected_percentage_independent": 0.2968200901,
+        "records_remaining_after_sequential_rule": 39185549,
+        "justification": "Exclude from borough and lookup-based spatial analysis only.",
+        "applicable_analysis": "borough volumes and spatial views",
+        "raw_rows_preserved": true
+      },
+      {
+        "rule_name": "unknown_dropoff_zone",
+        "description": "Dropoff LocationID is not present in the official lookup table.",
+        "affected_records_independent": 186355,
+        "affected_percentage_independent": 0.4526506374,
+        "records_remaining_after_sequential_rule": 39100608,
+        "justification": "Exclude from borough and lookup-based spatial analysis only.",
+        "applicable_analysis": "borough volumes and spatial views",
+        "raw_rows_preserved": true
+      }
+    ]
+  },
+  "duplicate_check": {
+    "potential_duplicate_rows": 4,
+    "method": "COUNT(*) minus COUNT(DISTINCT 64-bit DuckDB hash across all raw columns); collision risk is practically negligible but flagged as potential"
+  },
+  "categorical_consistency": {
+    "inconsistent_store_and_fwd_flag": 0,
+    "inconsistent_payment_type": 4091232,
+    "inconsistent_vendor_id": 0,
+    "inconsistent_ratecode": 0,
+    "refund_or_reversal_candidates": 733885,
+    "zero_fare_rows": 17260
+  },
+  "refund_reversal_policy": "Negative fare or total amounts are retained and flagged as refund/reversal candidates; they are not silently removed.",
+  "spatial_join_coverage": {
+    "non_null_pickup_ids": 41169720,
+    "non_null_dropoff_ids": 41169720,
+    "pickup_lookup_matches": 41047520,
+    "dropoff_lookup_matches": 40983365,
+    "pickup_geometry_matches": 41023519,
+    "dropoff_geometry_matches": 40799462,
+    "spatial_eligible_rows": 40744009
+  },
+  "eligibility_row_counts": {
+    "valid_pickup_2024": 41169664,
+    "demand_eligible": 41047464,
+    "revenue_eligible": 41169664,
+    "fare_prediction_eligible": 39676909,
+    "spatial_eligible": 40744009
+  },
+  "thresholds": {
+    "max_reasonable_distance_miles": 100.0,
+    "max_reasonable_duration_minutes": 180.0,
+    "max_reasonable_speed_kmh": 120.0
+  },
+  "feature_availability": {
+    "file": "results/feature_availability.csv",
+    "leakage_columns_excluded_from_default_pre_trip_fare_view": [
+      "average_speed_kmh",
+      "fare_per_mile",
+      "tip_amount",
+      "tip_percentage",
+      "total_amount",
+      "trip_distance_km",
+      "trip_duration_minutes"
+    ],
+    "default_fare_prediction_inputs": [
+      "VendorID",
+      "pickup_date",
+      "pickup_hour",
+      "pickup_weekday",
+      "pickup_month",
+      "is_weekend",
+      "PULocationID",
+      "DOLocationID",
+      "pickup_borough",
+      "dropoff_borough",
+      "passenger_count"
+    ]
+  },
+  "feature_store": {
+    "manifest": "./results/feature_store_manifest.json",
+    "processed_files": [
+      "./data/processed/yellow_features/yellow_tripdata_2024-01_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-02_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-03_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-04_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-05_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-06_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-07_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-08_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-09_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-10_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-11_features.parquet",
+      "./data/processed/yellow_features/yellow_tripdata_2024-12_features.parquet"
+    ],
+    "source_feature_manifest": {
+      "feature_schema_version": 2,
+      "created_at_utc": "2026-12-06T14:33:04.587230Z",
+      "source_sha256": {
+        "yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+        "yellow_tripdata_2024-02.parquet": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+        "yellow_tripdata_2024-03.parquet": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+        "yellow_tripdata_2024-04.parquet": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+        "yellow_tripdata_2024-05.parquet": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+        "yellow_tripdata_2024-06.parquet": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+        "yellow_tripdata_2024-07.parquet": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+        "yellow_tripdata_2024-08.parquet": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+        "yellow_tripdata_2024-09.parquet": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+        "yellow_tripdata_2024-10.parquet": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+        "yellow_tripdata_2024-11.parquet": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+        "yellow_tripdata_2024-12.parquet": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78"
+      },
+      "feature_files": [
+        {
+          "month": 1,
+          "source_filename": "yellow_tripdata_2024-01.parquet",
+          "output_filename": "yellow_tripdata_2024-01_features.parquet",
+          "row_count": 2964624,
+          "size_bytes": 108023470,
+          "source_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+          "compression": "ZSTD",
+          "row_group_count": 30
+        },
+        {
+          "month": 2,
+          "source_filename": "yellow_tripdata_2024-02.parquet",
+          "output_filename": "yellow_tripdata_2024-02_features.parquet",
+          "row_count": 3007526,
+          "size_bytes": 109476821,
+          "source_sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+          "compression": "ZSTD",
+          "row_group_count": 31
+        },
+        {
+          "month": 3,
+          "source_filename": "yellow_tripdata_2024-03.parquet",
+          "output_filename": "yellow_tripdata_2024-03_features.parquet",
+          "row_count": 3582628,
+          "size_bytes": 131096179,
+          "source_sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+          "compression": "ZSTD",
+          "row_group_count": 36
+        },
+        {
+          "month": 4,
+          "source_filename": "yellow_tripdata_2024-04.parquet",
+          "output_filename": "yellow_tripdata_2024-04_features.parquet",
+          "row_count": 3514289,
+          "size_bytes": 129252278,
+          "source_sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+          "compression": "ZSTD",
+          "row_group_count": 36
+        },
+        {
+          "month": 5,
+          "source_filename": "yellow_tripdata_2024-05.parquet",
+          "output_filename": "yellow_tripdata_2024-05_features.parquet",
+          "row_count": 3723833,
+          "size_bytes": 137766552,
+          "source_sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+          "compression": "ZSTD",
+          "row_group_count": 38
+        },
+        {
+          "month": 6,
+          "source_filename": "yellow_tripdata_2024-06.parquet",
+          "output_filename": "yellow_tripdata_2024-06_features.parquet",
+          "row_count": 3539193,
+          "size_bytes": 130935416,
+          "source_sha256": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+          "compression": "ZSTD",
+          "row_group_count": 36
+        },
+        {
+          "month": 7,
+          "source_filename": "yellow_tripdata_2024-07.parquet",
+          "output_filename": "yellow_tripdata_2024-07_features.parquet",
+          "row_count": 3076903,
+          "size_bytes": 114481062,
+          "source_sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+          "compression": "ZSTD",
+          "row_group_count": 32
+        },
+        {
+          "month": 8,
+          "source_filename": "yellow_tripdata_2024-08.parquet",
+          "output_filename": "yellow_tripdata_2024-08_features.parquet",
+          "row_count": 2979183,
+          "size_bytes": 111307830,
+          "source_sha256": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+          "compression": "ZSTD",
+          "row_group_count": 31
+        },
+        {
+          "month": 9,
+          "source_filename": "yellow_tripdata_2024-09.parquet",
+          "output_filename": "yellow_tripdata_2024-09_features.parquet",
+          "row_count": 3633030,
+          "size_bytes": 134910714,
+          "source_sha256": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+          "compression": "ZSTD",
+          "row_group_count": 37
+        },
+        {
+          "month": 10,
+          "source_filename": "yellow_tripdata_2024-10.parquet",
+          "output_filename": "yellow_tripdata_2024-10_features.parquet",
+          "row_count": 3833771,
+          "size_bytes": 141832674,
+          "source_sha256": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+          "compression": "ZSTD",
+          "row_group_count": 39
+        },
+        {
+          "month": 11,
+          "source_filename": "yellow_tripdata_2024-11.parquet",
+          "output_filename": "yellow_tripdata_2024-11_features.parquet",
+          "row_count": 3646369,
+          "size_bytes": 134295749,
+          "source_sha256": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+          "compression": "ZSTD",
+          "row_group_count": 37
+        },
+        {
+          "month": 12,
+          "source_filename": "yellow_tripdata_2024-12.parquet",
+          "output_filename": "yellow_tripdata_2024-12_features.parquet",
+          "row_count": 3668371,
+          "size_bytes": 135995016,
+          "source_sha256": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78",
+          "compression": "ZSTD",
+          "row_group_count": 37
+        }
+      ],
+      "raw_columns_preserved": [
+        "VendorID",
+        "tpep_pickup_datetime",
+        "tpep_dropoff_datetime",
+        "passenger_count",
+        "trip_distance",
+        "RatecodeID",
+        "store_and_fwd_flag",
+        "PULocationID",
+        "DOLocationID",
+        "payment_type",
+        "fare_amount",
+        "extra",
+        "mta_tax",
+        "tip_amount",
+        "tolls_amount",
+        "improvement_surcharge",
+        "total_amount",
+        "congestion_surcharge",
+        "Airport_fee"
+      ],
+      "analysis_flags": [
+        "pickup_outside_2024",
+        "missing_essential_fields",
+        "dropoff_before_pickup",
+        "nonpositive_distance",
+        "nonpositive_duration",
+        "negative_fare",
+        "implausible_distance",
+        "implausible_duration",
+        "implausible_speed",
+        "invalid_passenger_count",
+        "unknown_pickup_zone",
+        "unknown_dropoff_zone",
+        "zero_fare",
+        "missing_passenger_count",
+        "pickup_spatial_covered",
+        "dropoff_spatial_covered",
+        "is_refund_or_reversal",
+        "valid_pickup_2024",
+        "demand_eligible",
+        "revenue_eligible",
+        "spatial_eligible",
+        "fare_prediction_eligible"
+      ],
+      "thresholds": {
+        "max_reasonable_distance_miles": 100.0,
+        "max_reasonable_duration_minutes": 180.0,
+        "max_reasonable_speed_kmh": 120.0
+      }
+    }
+  },
+  "limitations": [
+    "TLC timestamps are treated as the local timestamps supplied by the source; no unsupported timezone conversion is applied.",
+    "Pickup dates outside 2024 are preserved because they are present in the official files; year-bounded eligibility flags isolate them.",
+    "The speed, distance, and duration thresholds are conservative analysis rules, not proof that every flagged observation is erroneous.",
+    "No final analytical queries, predictive models, forecasts, spatial clustering, external enrichment, or dashboard are implemented in Sprint 2."
+  ]
+}

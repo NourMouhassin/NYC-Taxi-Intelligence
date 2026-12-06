@@ -1,0 +1,104 @@
+{
+  "seasonal_naive": {
+    "method": "SeasonalNaive",
+    "seasonal_period": 7,
+    "horizon": 7
+  },
+  "sarima_search": [
+    {
+      "candidate_id": "sarima_011_011_7",
+      "order": [
+        0,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "trend": "n"
+    },
+    {
+      "candidate_id": "sarima_101_011_7",
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "trend": "n"
+    },
+    {
+      "candidate_id": "sarima_111_011_7",
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "trend": "n"
+    },
+    {
+      "candidate_id": "sarima_011_110_7",
+      "order": [
+        0,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "trend": "n"
+    }
+  ],
+  "selection_rule": "Minimum validation MAE only",
+  "selected_model": {
+    "method": "SARIMA",
+    "candidate_id": "sarima_101_011_7",
+    "configuration": {
+      "candidate_id": "sarima_101_011_7",
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "trend": "n"
+    }
+  },
+  "test_sarima_configuration": {
+    "candidate_id": "sarima_101_011_7",
+    "order": [
+      1,
+      0,
+      1
+    ],
+    "seasonal_order": [
+      0,
+      1,
+      1,
+      7
+    ],
+    "trend": "n"
+  }
+}

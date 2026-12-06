@@ -1,0 +1,92 @@
+{
+  "created_at_utc": "2026-12-06T17:14:07.993937+00:00",
+  "feature_store_manifest": "./results/feature_store_manifest.json",
+  "feature_store_files": [
+    "./data/processed/yellow_features/yellow_tripdata_2024-01_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-02_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-03_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-04_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-05_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-06_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-07_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-08_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-09_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-10_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-11_features.parquet",
+    "./data/processed/yellow_features/yellow_tripdata_2024-12_features.parquet"
+  ],
+  "views": {
+    "demand_trips": "valid_pickup_2024 AND pickup zone exists in official lookup",
+    "revenue_trips": "valid_pickup_2024 AND fare_amount and total_amount are non-null",
+    "fare_prediction_trips": "fare_prediction_eligible; target is fare_amount and post-trip duration/distance/tip/total are not inputs",
+    "spatial_trips": "valid_pickup_2024 AND pickup/dropoff IDs have valid official geometry"
+  },
+  "view_row_counts_exact": {
+    "demand_trips": 41047464,
+    "revenue_trips": 41169664,
+    "fare_prediction_trips": 39676909,
+    "spatial_trips": 40744009
+  },
+  "view_columns": {
+    "demand_trips": [
+      "pickup_date",
+      "pickup_hour",
+      "pickup_weekday",
+      "pickup_month",
+      "is_weekend",
+      "PULocationID",
+      "pickup_borough",
+      "demand_eligible"
+    ],
+    "revenue_trips": [
+      "pickup_date",
+      "pickup_hour",
+      "pickup_weekday",
+      "pickup_month",
+      "PULocationID",
+      "DOLocationID",
+      "pickup_borough",
+      "dropoff_borough",
+      "fare_amount",
+      "tip_amount",
+      "total_amount",
+      "is_refund_or_reversal",
+      "revenue_eligible"
+    ],
+    "fare_prediction_trips": [
+      "VendorID",
+      "pickup_date",
+      "pickup_hour",
+      "pickup_weekday",
+      "pickup_month",
+      "is_weekend",
+      "PULocationID",
+      "DOLocationID",
+      "pickup_borough",
+      "dropoff_borough",
+      "passenger_count",
+      "target_fare_amount",
+      "fare_prediction_eligible"
+    ],
+    "spatial_trips": [
+      "pickup_date",
+      "pickup_hour",
+      "pickup_weekday",
+      "PULocationID",
+      "DOLocationID",
+      "pickup_borough",
+      "dropoff_borough",
+      "trip_distance_km",
+      "spatial_eligible"
+    ]
+  },
+  "analysis_views_database": "./data/processed/analysis_views.duckdb",
+  "feature_store_is_canonical": true,
+  "raw_rows_are_not_deleted": true,
+  "thresholds": {
+    "max_reasonable_distance_miles": 100.0,
+    "max_reasonable_duration_minutes": 180.0,
+    "max_reasonable_speed_kmh": 120.0
+  },
+  "source_feature_manifest_version": 2
+}

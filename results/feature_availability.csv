@@ -1,0 +1,21 @@
+feature,availability_stage,allowed_for_default_pre_trip_model,leakage_or_availability_note
+pickup_date,at pickup / timestamp observed,True,Derived calendar date; no timezone conversion is assumed.
+pickup_hour,at pickup / timestamp observed,True,Derived from the local timestamp stored by TLC.
+pickup_weekday,at pickup / timestamp observed,True,ISO weekday from the stored local timestamp.
+pickup_month,at pickup / timestamp observed,True,Calendar month from the stored local timestamp.
+is_weekend,at pickup / timestamp observed,True,Derived from ISO weekday.
+VendorID,dispatch / pickup,True,Available as an operational/vendor identifier.
+PULocationID,pickup / dispatch,True,Pickup zone is a valid pre-trip feature when known.
+pickup_borough,pickup / dispatch,True,Lookup-derived pickup label.
+DOLocationID,conditional: destination known before pickup,False,Conservatively excluded by default because destination timing is not guaranteed.
+dropoff_borough,conditional: destination known before pickup,False,Conservatively excluded by default for leakage prevention.
+passenger_count,at pickup / during trip,False,Driver-reported value; allowed in a separate during-trip model only.
+RatecodeID,trip / billing,False,Final billing classification; not a default pre-trip input.
+trip_duration_minutes,post-trip,False,Outcome-derived; leakage for pre-trip fare prediction.
+trip_distance_km,post-trip,False,Outcome-derived; leakage for pre-trip fare prediction.
+average_speed_kmh,post-trip,False,Derived from post-trip distance and duration.
+fare_amount,post-trip target,False,"Prediction target, never a pre-trip input."
+tip_amount,post-trip,False,Post-trip outcome.
+tip_percentage,post-trip,False,Derived from post-trip fare and tip.
+total_amount,post-trip,False,Post-trip outcome.
+fare_per_mile,post-trip,False,Descriptive metric only; not a pre-trip feature.

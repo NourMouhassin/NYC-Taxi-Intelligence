@@ -1,0 +1,169 @@
+{
+  "pipeline": "sprint6_clustering",
+  "source": {
+    "zone_kpi_path": "./results/aggregation/zone_kpis.csv",
+    "geometry_path": "./data/raw/taxi_zones/taxi_zones/taxi_zones.shp"
+  },
+  "source_rows": {
+    "known_pickup_zones_in_kpi": 262,
+    "known_pickup_zones_clustered": 261,
+    "known_pickup_demand_trips": 41047464,
+    "clustered_mapped_demand_trips": 41023463,
+    "known_demand_without_matching_geometry": 24001,
+    "known_zones_without_matching_geometry": 1,
+    "official_geometry_zones": 263
+  },
+  "coordinate_system": {
+    "source_crs": "EPSG:2263",
+    "projected_crs": "EPSG:26918",
+    "geographic_crs": "EPSG:4326",
+    "centroid_units": "kilometres"
+  },
+  "methodology": {
+    "algorithm": "DBSCAN",
+    "distance_metric": "Euclidean distance on x/5 km, y/5 km, and standardized log-demand",
+    "feature_scaling": "log1p transforms heavy-tailed trips; demand is z-standardized; projected coordinates are measured in kilometres and scaled so 5 km equals one spatial feature unit",
+    "eps_interpretation": "Neighbourhood radius in the combined scaled feature space",
+    "min_samples_interpretation": "At least four zones in a DBSCAN neighbourhood to form a core region",
+    "noise_interpretation": "Noise means insufficient density under this configuration, not an anomalous or invalid taxi zone"
+  },
+  "parameter_comparison": [
+    {
+      "eps": 0.8,
+      "min_samples": 4,
+      "cluster_count": 3,
+      "noise_zone_count": 14,
+      "noise_share": 0.05363984674329502,
+      "silhouette_score": 0.41491987931308383,
+      "silhouette_applicable": true,
+      "zone_count": 261,
+      "total_demand": 41023463.0
+    },
+    {
+      "eps": 1.0,
+      "min_samples": 4,
+      "cluster_count": 2,
+      "noise_zone_count": 12,
+      "noise_share": 0.04597701149425287,
+      "silhouette_score": 0.48290217440046435,
+      "silhouette_applicable": true,
+      "zone_count": 261,
+      "total_demand": 41023463.0
+    },
+    {
+      "eps": 1.2,
+      "min_samples": 4,
+      "cluster_count": 1,
+      "noise_zone_count": 5,
+      "noise_share": 0.019157088122605363,
+      "silhouette_score": null,
+      "silhouette_applicable": false,
+      "zone_count": 261,
+      "total_demand": 41023463.0
+    }
+  ],
+  "selected_configuration": {
+    "eps": 1.0,
+    "min_samples": 4,
+    "cluster_count": 2,
+    "noise_zone_count": 12,
+    "noise_share": 0.04597701149425287,
+    "silhouette_score": 0.48290217440046435,
+    "silhouette_applicable": true,
+    "zone_count": 261,
+    "total_demand": 41023463.0,
+    "selection_rule": "highest silhouette score among configurations with at least two non-noise clusters"
+  },
+  "cluster_summary": [
+    {
+      "cluster": -1,
+      "is_noise": true,
+      "zone_count": 12,
+      "total_demand": 3300813.0,
+      "demand_share": 0.08046158853044659,
+      "mean_demand": 275067.75,
+      "centroid_x_km": 592.326364679549,
+      "centroid_y_km": 4500.356418803395,
+      "min_x_km": 569.7906470790188,
+      "max_x_km": 605.3137299341876,
+      "min_y_km": 4488.701278474851,
+      "max_y_km": 4516.171789352339,
+      "boroughs": "Bronx, Brooklyn, EWR, Manhattan, Queens, Staten Island"
+    },
+    {
+      "cluster": 0,
+      "is_noise": false,
+      "zone_count": 230,
+      "total_demand": 37720820.0,
+      "demand_share": 0.9194938028513098,
+      "mean_demand": 164003.5652173913,
+      "centroid_x_km": 591.6578307437478,
+      "centroid_y_km": 4510.636871169995,
+      "min_x_km": 582.0489893886704,
+      "max_x_km": 608.8212110442471,
+      "min_y_km": 4490.392751164203,
+      "max_y_km": 4528.178843158369,
+      "boroughs": "Bronx, Brooklyn, Manhattan, Queens"
+    },
+    {
+      "cluster": 1,
+      "is_noise": false,
+      "zone_count": 19,
+      "total_demand": 1830.0,
+      "demand_share": 4.460861824366217e-05,
+      "mean_demand": 96.3157894736842,
+      "centroid_x_km": 572.8476114556765,
+      "centroid_y_km": 4493.37873534126,
+      "min_x_km": 564.921214153718,
+      "max_x_km": 578.5357349883884,
+      "min_y_km": 4486.366426038804,
+      "max_y_km": 4499.068216747599,
+      "boroughs": "Staten Island"
+    }
+  ],
+  "visualizations": {
+    "spatial_clusters_map": "./results/clustering/figures/spatial_clusters_map.json",
+    "pickup_demand_by_cluster": "./results/clustering/figures/pickup_demand_by_cluster.json",
+    "spatial_cluster_scatter": "./results/clustering/figures/spatial_cluster_scatter.json"
+  },
+  "limitations": [
+    "Clustering uses zone centroids, so irregular zone shapes and cross-water geometry are simplified.",
+    "Demand is a 2024 aggregate and is not adjusted for exposure, time, weather, or zone area.",
+    "The combined distance is a scaled Euclidean feature distance, not a road-network or travel-time distance.",
+    "Unknown pickup IDs cannot be mapped and are excluded from spatial clustering; DBSCAN noise zones are not automatically anomalies."
+  ],
+  "resource_usage": {
+    "wall_time_seconds": 1.5932812499995634,
+    "max_rss_mb_process": 1723.5625,
+    "start_resource_budget": {
+      "project_disk_usage_bytes": 3426359974,
+      "project_disk_usage_gib": 3.191046392545104,
+      "project_disk_budget_bytes": 16106127360,
+      "project_disk_budget_gib": 15.0,
+      "filesystem_free_bytes": 47711207424,
+      "filesystem_free_gib": 44.43452453613281,
+      "duckdb_memory_limit": "3GB",
+      "duckdb_temp_directory_limit_bytes": 5368709120,
+      "duckdb_temp_directory_limit": "5GB"
+    },
+    "end_resource_budget": {
+      "project_disk_usage_bytes": 3426359851,
+      "project_disk_usage_gib": 3.1910462779924273,
+      "project_disk_budget_bytes": 16106127360,
+      "project_disk_budget_gib": 15.0,
+      "filesystem_free_bytes": 47709601792,
+      "filesystem_free_gib": 44.43302917480469,
+      "duckdb_memory_limit": "3GB",
+      "duckdb_temp_directory_limit_bytes": 5368709120,
+      "duckdb_temp_directory_limit": "5GB"
+    },
+    "temporary_directory_bytes": 0
+  },
+  "artifacts": {
+    "zone_clusters": "./results/clustering/zone_clusters.csv",
+    "cluster_summary": "./results/clustering/cluster_summary.csv",
+    "parameter_comparison": "./results/clustering/parameter_comparison.csv",
+    "model_configurations": "./results/clustering/model_configurations.json"
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,3117 @@
+{
+  "method": "Exact-size deterministic DuckDB hash-filtered candidate sample within each half-open chronological partition. A fixed hash filter creates about 2.2 times the requested rows, then stable hash ordering and LIMIT select the exact sample; the same materialized sample is reused for every model.",
+  "seed": 2024,
+  "seed_by_split": {
+    "train": 2024,
+    "validation": 2025,
+    "test": 2026
+  },
+  "sample_sizes_requested": {
+    "train": 200000,
+    "validation": 50000,
+    "test": 100000
+  },
+  "sample_sizes_actual": {
+    "train": 200000,
+    "validation": 50000,
+    "test": 100000
+  },
+  "population": {
+    "total": 39676909,
+    "by_month": {
+      "1": 2866974,
+      "2": 2898978,
+      "3": 3437282,
+      "4": 3411553,
+      "5": 3615027,
+      "6": 3425614,
+      "7": 2971305,
+      "8": 2864767,
+      "9": 3481541,
+      "10": 3679480,
+      "11": 3507590,
+      "12": 3516798
+    },
+    "by_split": {
+      "train": 28973041,
+      "validation": 3679480,
+      "test": 7024388
+    }
+  },
+  "population_coverage": {
+    "train": 0.006902968866816569,
+    "validation": 0.013588876689097373,
+    "test": 0.01423611565875917
+  },
+  "population_distributions": {
+    "pickup_borough": [
+      {
+        "group_value": "Manhattan",
+        "population_count": 35243460
+      },
+      {
+        "group_value": "Queens",
+        "population_count": 3642384
+      },
+      {
+        "group_value": "Brooklyn",
+        "population_count": 553437
+      },
+      {
+        "group_value": "Bronx",
+        "population_count": 113563
+      },
+      {
+        "group_value": "Unknown",
+        "population_count": 113079
+      },
+      {
+        "group_value": "<MISSING>",
+        "population_count": 8382
+      },
+      {
+        "group_value": "Staten Island",
+        "population_count": 1449
+      },
+      {
+        "group_value": "EWR",
+        "population_count": 1155
+      }
+    ],
+    "fare_range": [
+      {
+        "group_value": "10-20",
+        "population_count": 17350525
+      },
+      {
+        "group_value": "<10",
+        "population_count": 10553763
+      },
+      {
+        "group_value": "20-40",
+        "population_count": 7639697
+      },
+      {
+        "group_value": "60+",
+        "population_count": 2158563
+      },
+      {
+        "group_value": "40-60",
+        "population_count": 1974361
+      }
+    ],
+    "pickup_zone_top_20": [
+      {
+        "group_value": "Upper East Side South",
+        "population_count": 1871331
+      },
+      {
+        "group_value": "JFK Airport",
+        "population_count": 1868395
+      },
+      {
+        "group_value": "Midtown Center",
+        "population_count": 1861004
+      },
+      {
+        "group_value": "Upper East Side North",
+        "population_count": 1690964
+      },
+      {
+        "group_value": "Midtown East",
+        "population_count": 1381048
+      },
+      {
+        "group_value": "Times Sq/Theatre District",
+        "population_count": 1337700
+      },
+      {
+        "group_value": "Penn Station/Madison Sq West",
+        "population_count": 1323747
+      },
+      {
+        "group_value": "Lincoln Square East",
+        "population_count": 1280837
+      },
+      {
+        "group_value": "LaGuardia Airport",
+        "population_count": 1260247
+      },
+      {
+        "group_value": "Murray Hill",
+        "population_count": 1139649
+      },
+      {
+        "group_value": "Midtown North",
+        "population_count": 1136019
+      },
+      {
+        "group_value": "Upper West Side South",
+        "population_count": 1111369
+      },
+      {
+        "group_value": "East Chelsea",
+        "population_count": 1077808
+      },
+      {
+        "group_value": "Union Sq",
+        "population_count": 1074678
+      },
+      {
+        "group_value": "Clinton East",
+        "population_count": 1003309
+      },
+      {
+        "group_value": "West Village",
+        "population_count": 920019
+      },
+      {
+        "group_value": "East Village",
+        "population_count": 916125
+      },
+      {
+        "group_value": "Midtown South",
+        "population_count": 905712
+      },
+      {
+        "group_value": "Lenox Hill West",
+        "population_count": 903413
+      },
+      {
+        "group_value": "Gramercy",
+        "population_count": 797111
+      }
+    ]
+  },
+  "sample_distributions": {
+    "train": {
+      "pickup_borough": [
+        {
+          "group_value": "<MISSING>",
+          "sample_count": 43
+        },
+        {
+          "group_value": "Bronx",
+          "sample_count": 561
+        },
+        {
+          "group_value": "Brooklyn",
+          "sample_count": 2655
+        },
+        {
+          "group_value": "EWR",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Manhattan",
+          "sample_count": 177801
+        },
+        {
+          "group_value": "Queens",
+          "sample_count": 18375
+        },
+        {
+          "group_value": "Staten Island",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Unknown",
+          "sample_count": 555
+        }
+      ],
+      "fare_range": [
+        {
+          "group_value": "<10",
+          "sample_count": 54240
+        },
+        {
+          "group_value": "10-20",
+          "sample_count": 87426
+        },
+        {
+          "group_value": "20-40",
+          "sample_count": 37663
+        },
+        {
+          "group_value": "40-60",
+          "sample_count": 9940
+        },
+        {
+          "group_value": "60+",
+          "sample_count": 10731
+        }
+      ],
+      "pickup_zone_top_20": [
+        {
+          "group_value": "<MISSING>",
+          "sample_count": 555
+        },
+        {
+          "group_value": "Allerton/Pelham Gardens",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Alphabet City",
+          "sample_count": 381
+        },
+        {
+          "group_value": "Arrochar/Fort Wadsworth",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Astoria",
+          "sample_count": 134
+        },
+        {
+          "group_value": "Astoria Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Auburndale",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Baisley Park",
+          "sample_count": 69
+        },
+        {
+          "group_value": "Bath Beach",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Battery Park",
+          "sample_count": 94
+        },
+        {
+          "group_value": "Battery Park City",
+          "sample_count": 1293
+        },
+        {
+          "group_value": "Bay Ridge",
+          "sample_count": 22
+        },
+        {
+          "group_value": "Bay Terrace/Fort Totten",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Bayside",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Bedford",
+          "sample_count": 54
+        },
+        {
+          "group_value": "Bedford Park",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Bellerose",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Belmont",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Bensonhurst East",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Bensonhurst West",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Bloomfield/Emerson Hill",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Bloomingdale",
+          "sample_count": 521
+        },
+        {
+          "group_value": "Boerum Hill",
+          "sample_count": 111
+        },
+        {
+          "group_value": "Borough Park",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Briarwood/Jamaica Hills",
+          "sample_count": 24
+        },
+        {
+          "group_value": "Brighton Beach",
+          "sample_count": 30
+        },
+        {
+          "group_value": "Broad Channel",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Bronx Park",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Bronxdale",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Brooklyn Heights",
+          "sample_count": 129
+        },
+        {
+          "group_value": "Brooklyn Navy Yard",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Brownsville",
+          "sample_count": 42
+        },
+        {
+          "group_value": "Bushwick North",
+          "sample_count": 46
+        },
+        {
+          "group_value": "Bushwick South",
+          "sample_count": 53
+        },
+        {
+          "group_value": "Cambria Heights",
+          "sample_count": 18
+        },
+        {
+          "group_value": "Canarsie",
+          "sample_count": 68
+        },
+        {
+          "group_value": "Carroll Gardens",
+          "sample_count": 36
+        },
+        {
+          "group_value": "Central Harlem",
+          "sample_count": 589
+        },
+        {
+          "group_value": "Central Harlem North",
+          "sample_count": 266
+        },
+        {
+          "group_value": "Central Park",
+          "sample_count": 3102
+        },
+        {
+          "group_value": "Chinatown",
+          "sample_count": 322
+        },
+        {
+          "group_value": "City Island",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Claremont/Bathgate",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Clinton East",
+          "sample_count": 5141
+        },
+        {
+          "group_value": "Clinton Hill",
+          "sample_count": 51
+        },
+        {
+          "group_value": "Clinton West",
+          "sample_count": 1293
+        },
+        {
+          "group_value": "Co-Op City",
+          "sample_count": 25
+        },
+        {
+          "group_value": "Cobble Hill",
+          "sample_count": 47
+        },
+        {
+          "group_value": "College Point",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Columbia Street",
+          "sample_count": 12
+        },
+        {
+          "group_value": "Coney Island",
+          "sample_count": 25
+        },
+        {
+          "group_value": "Corona",
+          "sample_count": 20
+        },
+        {
+          "group_value": "Crotona Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Crotona Park East",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Crown Heights North",
+          "sample_count": 121
+        },
+        {
+          "group_value": "Crown Heights South",
+          "sample_count": 39
+        },
+        {
+          "group_value": "Cypress Hills",
+          "sample_count": 15
+        },
+        {
+          "group_value": "DUMBO/Vinegar Hill",
+          "sample_count": 110
+        },
+        {
+          "group_value": "Douglaston",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Downtown Brooklyn/MetroTech",
+          "sample_count": 164
+        },
+        {
+          "group_value": "Dyker Heights",
+          "sample_count": 11
+        },
+        {
+          "group_value": "East Chelsea",
+          "sample_count": 5468
+        },
+        {
+          "group_value": "East Concourse/Concourse Village",
+          "sample_count": 26
+        },
+        {
+          "group_value": "East Elmhurst",
+          "sample_count": 761
+        },
+        {
+          "group_value": "East Flatbush/Farragut",
+          "sample_count": 45
+        },
+        {
+          "group_value": "East Flatbush/Remsen Village",
+          "sample_count": 49
+        },
+        {
+          "group_value": "East Flushing",
+          "sample_count": 2
+        },
+        {
+          "group_value": "East Harlem North",
+          "sample_count": 513
+        },
+        {
+          "group_value": "East Harlem South",
+          "sample_count": 1280
+        },
+        {
+          "group_value": "East New York",
+          "sample_count": 89
+        },
+        {
+          "group_value": "East New York/Pennsylvania Avenue",
+          "sample_count": 22
+        },
+        {
+          "group_value": "East Tremont",
+          "sample_count": 20
+        },
+        {
+          "group_value": "East Village",
+          "sample_count": 4657
+        },
+        {
+          "group_value": "East Williamsburg",
+          "sample_count": 87
+        },
+        {
+          "group_value": "Eastchester",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Elmhurst",
+          "sample_count": 39
+        },
+        {
+          "group_value": "Elmhurst/Maspeth",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Erasmus",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Far Rockaway",
+          "sample_count": 18
+        },
+        {
+          "group_value": "Financial District North",
+          "sample_count": 1147
+        },
+        {
+          "group_value": "Financial District South",
+          "sample_count": 655
+        },
+        {
+          "group_value": "Flatbush/Ditmas Park",
+          "sample_count": 70
+        },
+        {
+          "group_value": "Flatiron",
+          "sample_count": 3184
+        },
+        {
+          "group_value": "Flatlands",
+          "sample_count": 52
+        },
+        {
+          "group_value": "Flushing",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Flushing Meadows-Corona Park",
+          "sample_count": 80
+        },
+        {
+          "group_value": "Fordham South",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Forest Hills",
+          "sample_count": 44
+        },
+        {
+          "group_value": "Fort Greene",
+          "sample_count": 107
+        },
+        {
+          "group_value": "Fresh Meadows",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Garment District",
+          "sample_count": 3039
+        },
+        {
+          "group_value": "Glen Oaks",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Glendale",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Gowanus",
+          "sample_count": 18
+        },
+        {
+          "group_value": "Gramercy",
+          "sample_count": 3995
+        },
+        {
+          "group_value": "Gravesend",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Greenpoint",
+          "sample_count": 78
+        },
+        {
+          "group_value": "Greenwich Village North",
+          "sample_count": 2747
+        },
+        {
+          "group_value": "Greenwich Village South",
+          "sample_count": 2963
+        },
+        {
+          "group_value": "Grymes Hill/Clifton",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Hamilton Heights",
+          "sample_count": 191
+        },
+        {
+          "group_value": "Hammels/Arverne",
+          "sample_count": 22
+        },
+        {
+          "group_value": "Highbridge",
+          "sample_count": 21
+        },
+        {
+          "group_value": "Hillcrest/Pomonok",
+          "sample_count": 20
+        },
+        {
+          "group_value": "Hollis",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Homecrest",
+          "sample_count": 12
+        },
+        {
+          "group_value": "Howard Beach",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Hudson Sq",
+          "sample_count": 953
+        },
+        {
+          "group_value": "Hunts Point",
+          "sample_count": 16
+        },
+        {
+          "group_value": "Inwood",
+          "sample_count": 26
+        },
+        {
+          "group_value": "Inwood Hill Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "JFK Airport",
+          "sample_count": 9319
+        },
+        {
+          "group_value": "Jackson Heights",
+          "sample_count": 64
+        },
+        {
+          "group_value": "Jamaica",
+          "sample_count": 57
+        },
+        {
+          "group_value": "Jamaica Estates",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Kensington",
+          "sample_count": 12
+        },
+        {
+          "group_value": "Kew Gardens",
+          "sample_count": 32
+        },
+        {
+          "group_value": "Kew Gardens Hills",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Kingsbridge Heights",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Kips Bay",
+          "sample_count": 2199
+        },
+        {
+          "group_value": "LaGuardia Airport",
+          "sample_count": 6562
+        },
+        {
+          "group_value": "Laurelton",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Lenox Hill East",
+          "sample_count": 3975
+        },
+        {
+          "group_value": "Lenox Hill West",
+          "sample_count": 4631
+        },
+        {
+          "group_value": "Lincoln Square East",
+          "sample_count": 6247
+        },
+        {
+          "group_value": "Lincoln Square West",
+          "sample_count": 2152
+        },
+        {
+          "group_value": "Little Italy/NoLiTa",
+          "sample_count": 2133
+        },
+        {
+          "group_value": "Long Island City/Hunters Point",
+          "sample_count": 131
+        },
+        {
+          "group_value": "Long Island City/Queens Plaza",
+          "sample_count": 96
+        },
+        {
+          "group_value": "Longwood",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Lower East Side",
+          "sample_count": 2260
+        },
+        {
+          "group_value": "Madison",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Manhattan Beach",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Manhattan Valley",
+          "sample_count": 1540
+        },
+        {
+          "group_value": "Manhattanville",
+          "sample_count": 141
+        },
+        {
+          "group_value": "Marble Hill",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Marine Park/Floyd Bennett Field",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Marine Park/Mill Basin",
+          "sample_count": 22
+        },
+        {
+          "group_value": "Maspeth",
+          "sample_count": 39
+        },
+        {
+          "group_value": "Meatpacking/West Village West",
+          "sample_count": 2042
+        },
+        {
+          "group_value": "Melrose South",
+          "sample_count": 22
+        },
+        {
+          "group_value": "Middle Village",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Midtown Center",
+          "sample_count": 9405
+        },
+        {
+          "group_value": "Midtown East",
+          "sample_count": 6880
+        },
+        {
+          "group_value": "Midtown North",
+          "sample_count": 5775
+        },
+        {
+          "group_value": "Midtown South",
+          "sample_count": 4569
+        },
+        {
+          "group_value": "Midwood",
+          "sample_count": 20
+        },
+        {
+          "group_value": "Morningside Heights",
+          "sample_count": 967
+        },
+        {
+          "group_value": "Morrisania/Melrose",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Mott Haven/Port Morris",
+          "sample_count": 56
+        },
+        {
+          "group_value": "Mount Hope",
+          "sample_count": 22
+        },
+        {
+          "group_value": "Murray Hill",
+          "sample_count": 5815
+        },
+        {
+          "group_value": "Murray Hill-Queens",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Newark Airport",
+          "sample_count": 4
+        },
+        {
+          "group_value": "North Corona",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Norwood",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Oakland Gardens",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Ocean Hill",
+          "sample_count": 45
+        },
+        {
+          "group_value": "Ocean Parkway South",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Old Astoria",
+          "sample_count": 52
+        },
+        {
+          "group_value": "Outside of NYC",
+          "sample_count": 43
+        },
+        {
+          "group_value": "Ozone Park",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Park Slope",
+          "sample_count": 98
+        },
+        {
+          "group_value": "Parkchester",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Pelham Bay",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Pelham Parkway",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Penn Station/Madison Sq West",
+          "sample_count": 6634
+        },
+        {
+          "group_value": "Prospect Heights",
+          "sample_count": 42
+        },
+        {
+          "group_value": "Prospect Park",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Prospect-Lefferts Gardens",
+          "sample_count": 58
+        },
+        {
+          "group_value": "Queens Village",
+          "sample_count": 19
+        },
+        {
+          "group_value": "Queensboro Hill",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Queensbridge/Ravenswood",
+          "sample_count": 29
+        },
+        {
+          "group_value": "Randalls Island",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Red Hook",
+          "sample_count": 31
+        },
+        {
+          "group_value": "Rego Park",
+          "sample_count": 25
+        },
+        {
+          "group_value": "Richmond Hill",
+          "sample_count": 44
+        },
+        {
+          "group_value": "Ridgewood",
+          "sample_count": 22
+        },
+        {
+          "group_value": "Riverdale/North Riverdale/Fieldston",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Rockaway Park",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Roosevelt Island",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Rosedale",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Saint Albans",
+          "sample_count": 27
+        },
+        {
+          "group_value": "Saint Michaels Cemetery/Woodside",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Schuylerville/Edgewater Park",
+          "sample_count": 18
+        },
+        {
+          "group_value": "Seaport",
+          "sample_count": 426
+        },
+        {
+          "group_value": "Sheepshead Bay",
+          "sample_count": 17
+        },
+        {
+          "group_value": "SoHo",
+          "sample_count": 1664
+        },
+        {
+          "group_value": "Soundview/Bruckner",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Soundview/Castle Hill",
+          "sample_count": 33
+        },
+        {
+          "group_value": "South Jamaica",
+          "sample_count": 42
+        },
+        {
+          "group_value": "South Ozone Park",
+          "sample_count": 62
+        },
+        {
+          "group_value": "South Williamsburg",
+          "sample_count": 17
+        },
+        {
+          "group_value": "Springfield Gardens North",
+          "sample_count": 22
+        },
+        {
+          "group_value": "Springfield Gardens South",
+          "sample_count": 27
+        },
+        {
+          "group_value": "Spuyten Duyvil/Kingsbridge",
+          "sample_count": 15
+        },
+        {
+          "group_value": "Stapleton",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Starrett City",
+          "sample_count": 27
+        },
+        {
+          "group_value": "Steinway",
+          "sample_count": 44
+        },
+        {
+          "group_value": "Stuy Town/Peter Cooper Village",
+          "sample_count": 299
+        },
+        {
+          "group_value": "Stuyvesant Heights",
+          "sample_count": 57
+        },
+        {
+          "group_value": "Sunnyside",
+          "sample_count": 151
+        },
+        {
+          "group_value": "Sunset Park East",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Sunset Park West",
+          "sample_count": 24
+        },
+        {
+          "group_value": "Sutton Place/Turtle Bay North",
+          "sample_count": 3604
+        },
+        {
+          "group_value": "Times Sq/Theatre District",
+          "sample_count": 6793
+        },
+        {
+          "group_value": "TriBeCa/Civic Center",
+          "sample_count": 2773
+        },
+        {
+          "group_value": "Two Bridges/Seward Park",
+          "sample_count": 259
+        },
+        {
+          "group_value": "UN/Turtle Bay South",
+          "sample_count": 2463
+        },
+        {
+          "group_value": "Union Sq",
+          "sample_count": 5436
+        },
+        {
+          "group_value": "University Heights/Morris Heights",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Upper East Side North",
+          "sample_count": 8341
+        },
+        {
+          "group_value": "Upper East Side South",
+          "sample_count": 9234
+        },
+        {
+          "group_value": "Upper West Side North",
+          "sample_count": 3784
+        },
+        {
+          "group_value": "Upper West Side South",
+          "sample_count": 5621
+        },
+        {
+          "group_value": "Van Cortlandt Village",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Van Nest/Morris Park",
+          "sample_count": 20
+        },
+        {
+          "group_value": "Washington Heights North",
+          "sample_count": 49
+        },
+        {
+          "group_value": "Washington Heights South",
+          "sample_count": 178
+        },
+        {
+          "group_value": "West Brighton",
+          "sample_count": 1
+        },
+        {
+          "group_value": "West Chelsea/Hudson Yards",
+          "sample_count": 3560
+        },
+        {
+          "group_value": "West Concourse",
+          "sample_count": 31
+        },
+        {
+          "group_value": "West Farms/Bronx River",
+          "sample_count": 15
+        },
+        {
+          "group_value": "West Village",
+          "sample_count": 4625
+        },
+        {
+          "group_value": "Westchester Village/Unionport",
+          "sample_count": 15
+        },
+        {
+          "group_value": "Whitestone",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Williamsbridge/Olinville",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Williamsburg (North Side)",
+          "sample_count": 164
+        },
+        {
+          "group_value": "Williamsburg (South Side)",
+          "sample_count": 87
+        },
+        {
+          "group_value": "Windsor Terrace",
+          "sample_count": 12
+        },
+        {
+          "group_value": "Woodhaven",
+          "sample_count": 18
+        },
+        {
+          "group_value": "Woodlawn/Wakefield",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Woodside",
+          "sample_count": 61
+        },
+        {
+          "group_value": "World Trade Center",
+          "sample_count": 1063
+        },
+        {
+          "group_value": "Yorkville East",
+          "sample_count": 2680
+        },
+        {
+          "group_value": "Yorkville West",
+          "sample_count": 3738
+        }
+      ]
+    },
+    "validation": {
+      "pickup_borough": [
+        {
+          "group_value": "<MISSING>",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Bronx",
+          "sample_count": 138
+        },
+        {
+          "group_value": "Brooklyn",
+          "sample_count": 769
+        },
+        {
+          "group_value": "EWR",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Manhattan",
+          "sample_count": 44232
+        },
+        {
+          "group_value": "Queens",
+          "sample_count": 4715
+        },
+        {
+          "group_value": "Staten Island",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Unknown",
+          "sample_count": 138
+        }
+      ],
+      "fare_range": [
+        {
+          "group_value": "<10",
+          "sample_count": 12367
+        },
+        {
+          "group_value": "10-20",
+          "sample_count": 22005
+        },
+        {
+          "group_value": "20-40",
+          "sample_count": 10088
+        },
+        {
+          "group_value": "40-60",
+          "sample_count": 2626
+        },
+        {
+          "group_value": "60+",
+          "sample_count": 2914
+        }
+      ],
+      "pickup_zone_top_20": [
+        {
+          "group_value": "<MISSING>",
+          "sample_count": 138
+        },
+        {
+          "group_value": "Allerton/Pelham Gardens",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Alphabet City",
+          "sample_count": 94
+        },
+        {
+          "group_value": "Astoria",
+          "sample_count": 35
+        },
+        {
+          "group_value": "Auburndale",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Baisley Park",
+          "sample_count": 20
+        },
+        {
+          "group_value": "Bath Beach",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Battery Park",
+          "sample_count": 12
+        },
+        {
+          "group_value": "Battery Park City",
+          "sample_count": 318
+        },
+        {
+          "group_value": "Bay Ridge",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Bay Terrace/Fort Totten",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Bayside",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Bedford",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Bedford Park",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Bellerose",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Belmont",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Bensonhurst East",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Bensonhurst West",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Bloomingdale",
+          "sample_count": 116
+        },
+        {
+          "group_value": "Boerum Hill",
+          "sample_count": 39
+        },
+        {
+          "group_value": "Borough Park",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Briarwood/Jamaica Hills",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Brighton Beach",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Bronxdale",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Brooklyn Heights",
+          "sample_count": 39
+        },
+        {
+          "group_value": "Brooklyn Navy Yard",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Brownsville",
+          "sample_count": 19
+        },
+        {
+          "group_value": "Bushwick North",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Bushwick South",
+          "sample_count": 25
+        },
+        {
+          "group_value": "Cambria Heights",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Canarsie",
+          "sample_count": 31
+        },
+        {
+          "group_value": "Carroll Gardens",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Central Harlem",
+          "sample_count": 132
+        },
+        {
+          "group_value": "Central Harlem North",
+          "sample_count": 62
+        },
+        {
+          "group_value": "Central Park",
+          "sample_count": 779
+        },
+        {
+          "group_value": "Chinatown",
+          "sample_count": 69
+        },
+        {
+          "group_value": "Claremont/Bathgate",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Clinton East",
+          "sample_count": 1173
+        },
+        {
+          "group_value": "Clinton Hill",
+          "sample_count": 19
+        },
+        {
+          "group_value": "Clinton West",
+          "sample_count": 313
+        },
+        {
+          "group_value": "Co-Op City",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Cobble Hill",
+          "sample_count": 11
+        },
+        {
+          "group_value": "College Point",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Columbia Street",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Coney Island",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Corona",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Crotona Park East",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Crown Heights North",
+          "sample_count": 39
+        },
+        {
+          "group_value": "Crown Heights South",
+          "sample_count": 15
+        },
+        {
+          "group_value": "Cypress Hills",
+          "sample_count": 3
+        },
+        {
+          "group_value": "DUMBO/Vinegar Hill",
+          "sample_count": 19
+        },
+        {
+          "group_value": "Douglaston",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Downtown Brooklyn/MetroTech",
+          "sample_count": 37
+        },
+        {
+          "group_value": "Dyker Heights",
+          "sample_count": 3
+        },
+        {
+          "group_value": "East Chelsea",
+          "sample_count": 1346
+        },
+        {
+          "group_value": "East Concourse/Concourse Village",
+          "sample_count": 7
+        },
+        {
+          "group_value": "East Elmhurst",
+          "sample_count": 172
+        },
+        {
+          "group_value": "East Flatbush/Farragut",
+          "sample_count": 10
+        },
+        {
+          "group_value": "East Flatbush/Remsen Village",
+          "sample_count": 12
+        },
+        {
+          "group_value": "East Flushing",
+          "sample_count": 1
+        },
+        {
+          "group_value": "East Harlem North",
+          "sample_count": 126
+        },
+        {
+          "group_value": "East Harlem South",
+          "sample_count": 314
+        },
+        {
+          "group_value": "East New York",
+          "sample_count": 31
+        },
+        {
+          "group_value": "East New York/Pennsylvania Avenue",
+          "sample_count": 9
+        },
+        {
+          "group_value": "East Tremont",
+          "sample_count": 2
+        },
+        {
+          "group_value": "East Village",
+          "sample_count": 1084
+        },
+        {
+          "group_value": "East Williamsburg",
+          "sample_count": 30
+        },
+        {
+          "group_value": "Eastchester",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Elmhurst",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Elmhurst/Maspeth",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Erasmus",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Far Rockaway",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Financial District North",
+          "sample_count": 322
+        },
+        {
+          "group_value": "Financial District South",
+          "sample_count": 153
+        },
+        {
+          "group_value": "Flatbush/Ditmas Park",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Flatiron",
+          "sample_count": 798
+        },
+        {
+          "group_value": "Flatlands",
+          "sample_count": 17
+        },
+        {
+          "group_value": "Flushing",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Flushing Meadows-Corona Park",
+          "sample_count": 12
+        },
+        {
+          "group_value": "Fordham South",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Forest Hills",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Fort Greene",
+          "sample_count": 29
+        },
+        {
+          "group_value": "Fresh Meadows",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Garment District",
+          "sample_count": 695
+        },
+        {
+          "group_value": "Glen Oaks",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Glendale",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Gowanus",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Gramercy",
+          "sample_count": 940
+        },
+        {
+          "group_value": "Gravesend",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Greenpoint",
+          "sample_count": 18
+        },
+        {
+          "group_value": "Greenwich Village North",
+          "sample_count": 747
+        },
+        {
+          "group_value": "Greenwich Village South",
+          "sample_count": 683
+        },
+        {
+          "group_value": "Hamilton Heights",
+          "sample_count": 41
+        },
+        {
+          "group_value": "Hammels/Arverne",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Highbridge",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Highbridge Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Hillcrest/Pomonok",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Homecrest",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Howard Beach",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Hudson Sq",
+          "sample_count": 273
+        },
+        {
+          "group_value": "Hunts Point",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Inwood",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Inwood Hill Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "JFK Airport",
+          "sample_count": 2483
+        },
+        {
+          "group_value": "Jackson Heights",
+          "sample_count": 22
+        },
+        {
+          "group_value": "Jamaica",
+          "sample_count": 20
+        },
+        {
+          "group_value": "Jamaica Estates",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Kensington",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Kew Gardens",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Kew Gardens Hills",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Kingsbridge Heights",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Kips Bay",
+          "sample_count": 512
+        },
+        {
+          "group_value": "LaGuardia Airport",
+          "sample_count": 1617
+        },
+        {
+          "group_value": "Laurelton",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Lenox Hill East",
+          "sample_count": 1029
+        },
+        {
+          "group_value": "Lenox Hill West",
+          "sample_count": 1178
+        },
+        {
+          "group_value": "Lincoln Square East",
+          "sample_count": 1690
+        },
+        {
+          "group_value": "Lincoln Square West",
+          "sample_count": 582
+        },
+        {
+          "group_value": "Little Italy/NoLiTa",
+          "sample_count": 519
+        },
+        {
+          "group_value": "Long Island City/Hunters Point",
+          "sample_count": 29
+        },
+        {
+          "group_value": "Long Island City/Queens Plaza",
+          "sample_count": 21
+        },
+        {
+          "group_value": "Longwood",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Lower East Side",
+          "sample_count": 531
+        },
+        {
+          "group_value": "Madison",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Manhattan Beach",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Manhattan Valley",
+          "sample_count": 427
+        },
+        {
+          "group_value": "Manhattanville",
+          "sample_count": 45
+        },
+        {
+          "group_value": "Marine Park/Floyd Bennett Field",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Marine Park/Mill Basin",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Maspeth",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Meatpacking/West Village West",
+          "sample_count": 529
+        },
+        {
+          "group_value": "Melrose South",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Middle Village",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Midtown Center",
+          "sample_count": 2305
+        },
+        {
+          "group_value": "Midtown East",
+          "sample_count": 1745
+        },
+        {
+          "group_value": "Midtown North",
+          "sample_count": 1489
+        },
+        {
+          "group_value": "Midtown South",
+          "sample_count": 1139
+        },
+        {
+          "group_value": "Midwood",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Morningside Heights",
+          "sample_count": 216
+        },
+        {
+          "group_value": "Morrisania/Melrose",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Mott Haven/Port Morris",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Mount Hope",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Murray Hill",
+          "sample_count": 1384
+        },
+        {
+          "group_value": "Murray Hill-Queens",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Newark Airport",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Norwood",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Ocean Hill",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Old Astoria",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Outside of NYC",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Ozone Park",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Park Slope",
+          "sample_count": 29
+        },
+        {
+          "group_value": "Parkchester",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Pelham Bay",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Pelham Bay Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Pelham Parkway",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Penn Station/Madison Sq West",
+          "sample_count": 1579
+        },
+        {
+          "group_value": "Prospect Heights",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Prospect Park",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Prospect-Lefferts Gardens",
+          "sample_count": 25
+        },
+        {
+          "group_value": "Queens Village",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Queensboro Hill",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Queensbridge/Ravenswood",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Randalls Island",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Red Hook",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Rego Park",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Richmond Hill",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Ridgewood",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Riverdale/North Riverdale/Fieldston",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Roosevelt Island",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Saint Albans",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Saint Michaels Cemetery/Woodside",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Schuylerville/Edgewater Park",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Seaport",
+          "sample_count": 125
+        },
+        {
+          "group_value": "Sheepshead Bay",
+          "sample_count": 5
+        },
+        {
+          "group_value": "SoHo",
+          "sample_count": 431
+        },
+        {
+          "group_value": "Soundview/Castle Hill",
+          "sample_count": 7
+        },
+        {
+          "group_value": "South Jamaica",
+          "sample_count": 8
+        },
+        {
+          "group_value": "South Ozone Park",
+          "sample_count": 25
+        },
+        {
+          "group_value": "Springfield Gardens North",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Springfield Gardens South",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Spuyten Duyvil/Kingsbridge",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Starrett City",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Steinway",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Stuy Town/Peter Cooper Village",
+          "sample_count": 61
+        },
+        {
+          "group_value": "Stuyvesant Heights",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Sunnyside",
+          "sample_count": 45
+        },
+        {
+          "group_value": "Sunset Park East",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Sunset Park West",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Sutton Place/Turtle Bay North",
+          "sample_count": 809
+        },
+        {
+          "group_value": "Times Sq/Theatre District",
+          "sample_count": 1648
+        },
+        {
+          "group_value": "TriBeCa/Civic Center",
+          "sample_count": 670
+        },
+        {
+          "group_value": "Two Bridges/Seward Park",
+          "sample_count": 82
+        },
+        {
+          "group_value": "UN/Turtle Bay South",
+          "sample_count": 559
+        },
+        {
+          "group_value": "Union Sq",
+          "sample_count": 1376
+        },
+        {
+          "group_value": "University Heights/Morris Heights",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Upper East Side North",
+          "sample_count": 2170
+        },
+        {
+          "group_value": "Upper East Side South",
+          "sample_count": 2632
+        },
+        {
+          "group_value": "Upper West Side North",
+          "sample_count": 874
+        },
+        {
+          "group_value": "Upper West Side South",
+          "sample_count": 1374
+        },
+        {
+          "group_value": "Van Cortlandt Village",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Van Nest/Morris Park",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Washington Heights North",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Washington Heights South",
+          "sample_count": 37
+        },
+        {
+          "group_value": "West Chelsea/Hudson Yards",
+          "sample_count": 827
+        },
+        {
+          "group_value": "West Concourse",
+          "sample_count": 10
+        },
+        {
+          "group_value": "West Farms/Bronx River",
+          "sample_count": 5
+        },
+        {
+          "group_value": "West Village",
+          "sample_count": 1099
+        },
+        {
+          "group_value": "Westchester Village/Unionport",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Westerleigh",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Williamsbridge/Olinville",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Williamsburg (North Side)",
+          "sample_count": 36
+        },
+        {
+          "group_value": "Williamsburg (South Side)",
+          "sample_count": 23
+        },
+        {
+          "group_value": "Windsor Terrace",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Woodhaven",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Woodlawn/Wakefield",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Woodside",
+          "sample_count": 15
+        },
+        {
+          "group_value": "World Trade Center",
+          "sample_count": 269
+        },
+        {
+          "group_value": "Yorkville East",
+          "sample_count": 716
+        },
+        {
+          "group_value": "Yorkville West",
+          "sample_count": 959
+        }
+      ]
+    },
+    "test": {
+      "pickup_borough": [
+        {
+          "group_value": "<MISSING>",
+          "sample_count": 21
+        },
+        {
+          "group_value": "Bronx",
+          "sample_count": 316
+        },
+        {
+          "group_value": "Brooklyn",
+          "sample_count": 1655
+        },
+        {
+          "group_value": "EWR",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Manhattan",
+          "sample_count": 89148
+        },
+        {
+          "group_value": "Queens",
+          "sample_count": 8600
+        },
+        {
+          "group_value": "Staten Island",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Unknown",
+          "sample_count": 256
+        }
+      ],
+      "fare_range": [
+        {
+          "group_value": "<10",
+          "sample_count": 26061
+        },
+        {
+          "group_value": "10-20",
+          "sample_count": 42989
+        },
+        {
+          "group_value": "20-40",
+          "sample_count": 20612
+        },
+        {
+          "group_value": "40-60",
+          "sample_count": 5012
+        },
+        {
+          "group_value": "60+",
+          "sample_count": 5326
+        }
+      ],
+      "pickup_zone_top_20": [
+        {
+          "group_value": "<MISSING>",
+          "sample_count": 256
+        },
+        {
+          "group_value": "Allerton/Pelham Gardens",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Alphabet City",
+          "sample_count": 158
+        },
+        {
+          "group_value": "Arrochar/Fort Wadsworth",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Astoria",
+          "sample_count": 71
+        },
+        {
+          "group_value": "Astoria Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Auburndale",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Baisley Park",
+          "sample_count": 40
+        },
+        {
+          "group_value": "Bath Beach",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Battery Park",
+          "sample_count": 41
+        },
+        {
+          "group_value": "Battery Park City",
+          "sample_count": 554
+        },
+        {
+          "group_value": "Bay Ridge",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Bay Terrace/Fort Totten",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Bayside",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Bedford",
+          "sample_count": 34
+        },
+        {
+          "group_value": "Bedford Park",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Bellerose",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Belmont",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Bensonhurst East",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Bensonhurst West",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Bloomingdale",
+          "sample_count": 274
+        },
+        {
+          "group_value": "Boerum Hill",
+          "sample_count": 68
+        },
+        {
+          "group_value": "Borough Park",
+          "sample_count": 16
+        },
+        {
+          "group_value": "Briarwood/Jamaica Hills",
+          "sample_count": 16
+        },
+        {
+          "group_value": "Brighton Beach",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Bronx Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Bronxdale",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Brooklyn Heights",
+          "sample_count": 74
+        },
+        {
+          "group_value": "Brooklyn Navy Yard",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Brownsville",
+          "sample_count": 28
+        },
+        {
+          "group_value": "Bushwick North",
+          "sample_count": 20
+        },
+        {
+          "group_value": "Bushwick South",
+          "sample_count": 40
+        },
+        {
+          "group_value": "Cambria Heights",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Canarsie",
+          "sample_count": 51
+        },
+        {
+          "group_value": "Carroll Gardens",
+          "sample_count": 26
+        },
+        {
+          "group_value": "Central Harlem",
+          "sample_count": 285
+        },
+        {
+          "group_value": "Central Harlem North",
+          "sample_count": 135
+        },
+        {
+          "group_value": "Central Park",
+          "sample_count": 1626
+        },
+        {
+          "group_value": "Chinatown",
+          "sample_count": 158
+        },
+        {
+          "group_value": "City Island",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Claremont/Bathgate",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Clinton East",
+          "sample_count": 2427
+        },
+        {
+          "group_value": "Clinton Hill",
+          "sample_count": 44
+        },
+        {
+          "group_value": "Clinton West",
+          "sample_count": 553
+        },
+        {
+          "group_value": "Co-Op City",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Cobble Hill",
+          "sample_count": 15
+        },
+        {
+          "group_value": "College Point",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Columbia Street",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Coney Island",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Corona",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Crotona Park East",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Crown Heights North",
+          "sample_count": 69
+        },
+        {
+          "group_value": "Crown Heights South",
+          "sample_count": 36
+        },
+        {
+          "group_value": "Cypress Hills",
+          "sample_count": 12
+        },
+        {
+          "group_value": "DUMBO/Vinegar Hill",
+          "sample_count": 65
+        },
+        {
+          "group_value": "Douglaston",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Downtown Brooklyn/MetroTech",
+          "sample_count": 79
+        },
+        {
+          "group_value": "Dyker Heights",
+          "sample_count": 7
+        },
+        {
+          "group_value": "East Chelsea",
+          "sample_count": 2708
+        },
+        {
+          "group_value": "East Concourse/Concourse Village",
+          "sample_count": 22
+        },
+        {
+          "group_value": "East Elmhurst",
+          "sample_count": 320
+        },
+        {
+          "group_value": "East Flatbush/Farragut",
+          "sample_count": 26
+        },
+        {
+          "group_value": "East Flatbush/Remsen Village",
+          "sample_count": 30
+        },
+        {
+          "group_value": "East Flushing",
+          "sample_count": 1
+        },
+        {
+          "group_value": "East Harlem North",
+          "sample_count": 219
+        },
+        {
+          "group_value": "East Harlem South",
+          "sample_count": 650
+        },
+        {
+          "group_value": "East New York",
+          "sample_count": 60
+        },
+        {
+          "group_value": "East New York/Pennsylvania Avenue",
+          "sample_count": 13
+        },
+        {
+          "group_value": "East Tremont",
+          "sample_count": 7
+        },
+        {
+          "group_value": "East Village",
+          "sample_count": 2379
+        },
+        {
+          "group_value": "East Williamsburg",
+          "sample_count": 65
+        },
+        {
+          "group_value": "Eastchester",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Elmhurst",
+          "sample_count": 34
+        },
+        {
+          "group_value": "Elmhurst/Maspeth",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Erasmus",
+          "sample_count": 17
+        },
+        {
+          "group_value": "Far Rockaway",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Financial District North",
+          "sample_count": 573
+        },
+        {
+          "group_value": "Financial District South",
+          "sample_count": 277
+        },
+        {
+          "group_value": "Flatbush/Ditmas Park",
+          "sample_count": 35
+        },
+        {
+          "group_value": "Flatiron",
+          "sample_count": 1485
+        },
+        {
+          "group_value": "Flatlands",
+          "sample_count": 28
+        },
+        {
+          "group_value": "Flushing",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Flushing Meadows-Corona Park",
+          "sample_count": 16
+        },
+        {
+          "group_value": "Fordham South",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Forest Hills",
+          "sample_count": 17
+        },
+        {
+          "group_value": "Fort Greene",
+          "sample_count": 62
+        },
+        {
+          "group_value": "Fresh Meadows",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Garment District",
+          "sample_count": 1456
+        },
+        {
+          "group_value": "Glen Oaks",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Glendale",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Gowanus",
+          "sample_count": 16
+        },
+        {
+          "group_value": "Gramercy",
+          "sample_count": 2069
+        },
+        {
+          "group_value": "Gravesend",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Greenpoint",
+          "sample_count": 51
+        },
+        {
+          "group_value": "Greenwich Village North",
+          "sample_count": 1485
+        },
+        {
+          "group_value": "Greenwich Village South",
+          "sample_count": 1496
+        },
+        {
+          "group_value": "Hamilton Heights",
+          "sample_count": 83
+        },
+        {
+          "group_value": "Hammels/Arverne",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Highbridge",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Highbridge Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Hillcrest/Pomonok",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Hollis",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Homecrest",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Howard Beach",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Hudson Sq",
+          "sample_count": 483
+        },
+        {
+          "group_value": "Hunts Point",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Inwood",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Inwood Hill Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "JFK Airport",
+          "sample_count": 4260
+        },
+        {
+          "group_value": "Jackson Heights",
+          "sample_count": 55
+        },
+        {
+          "group_value": "Jamaica",
+          "sample_count": 49
+        },
+        {
+          "group_value": "Jamaica Estates",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Kensington",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Kew Gardens",
+          "sample_count": 17
+        },
+        {
+          "group_value": "Kew Gardens Hills",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Kingsbridge Heights",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Kips Bay",
+          "sample_count": 1012
+        },
+        {
+          "group_value": "LaGuardia Airport",
+          "sample_count": 3017
+        },
+        {
+          "group_value": "Laurelton",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Lenox Hill East",
+          "sample_count": 1966
+        },
+        {
+          "group_value": "Lenox Hill West",
+          "sample_count": 2345
+        },
+        {
+          "group_value": "Lincoln Square East",
+          "sample_count": 3320
+        },
+        {
+          "group_value": "Lincoln Square West",
+          "sample_count": 1147
+        },
+        {
+          "group_value": "Little Italy/NoLiTa",
+          "sample_count": 1084
+        },
+        {
+          "group_value": "Long Island City/Hunters Point",
+          "sample_count": 77
+        },
+        {
+          "group_value": "Long Island City/Queens Plaza",
+          "sample_count": 48
+        },
+        {
+          "group_value": "Longwood",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Lower East Side",
+          "sample_count": 1071
+        },
+        {
+          "group_value": "Madison",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Manhattan Beach",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Manhattan Valley",
+          "sample_count": 794
+        },
+        {
+          "group_value": "Manhattanville",
+          "sample_count": 69
+        },
+        {
+          "group_value": "Marble Hill",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Marine Park/Floyd Bennett Field",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Marine Park/Mill Basin",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Maspeth",
+          "sample_count": 32
+        },
+        {
+          "group_value": "Meatpacking/West Village West",
+          "sample_count": 1032
+        },
+        {
+          "group_value": "Melrose South",
+          "sample_count": 16
+        },
+        {
+          "group_value": "Middle Village",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Midtown Center",
+          "sample_count": 4535
+        },
+        {
+          "group_value": "Midtown East",
+          "sample_count": 3429
+        },
+        {
+          "group_value": "Midtown North",
+          "sample_count": 2939
+        },
+        {
+          "group_value": "Midtown South",
+          "sample_count": 2293
+        },
+        {
+          "group_value": "Midwood",
+          "sample_count": 17
+        },
+        {
+          "group_value": "Morningside Heights",
+          "sample_count": 476
+        },
+        {
+          "group_value": "Morrisania/Melrose",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Mott Haven/Port Morris",
+          "sample_count": 31
+        },
+        {
+          "group_value": "Mount Hope",
+          "sample_count": 15
+        },
+        {
+          "group_value": "Murray Hill",
+          "sample_count": 2685
+        },
+        {
+          "group_value": "Murray Hill-Queens",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Newark Airport",
+          "sample_count": 1
+        },
+        {
+          "group_value": "North Corona",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Norwood",
+          "sample_count": 6
+        },
+        {
+          "group_value": "Oakland Gardens",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Ocean Hill",
+          "sample_count": 26
+        },
+        {
+          "group_value": "Ocean Parkway South",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Old Astoria",
+          "sample_count": 37
+        },
+        {
+          "group_value": "Outside of NYC",
+          "sample_count": 21
+        },
+        {
+          "group_value": "Ozone Park",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Park Slope",
+          "sample_count": 59
+        },
+        {
+          "group_value": "Parkchester",
+          "sample_count": 16
+        },
+        {
+          "group_value": "Pelham Bay",
+          "sample_count": 2
+        },
+        {
+          "group_value": "Pelham Parkway",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Penn Station/Madison Sq West",
+          "sample_count": 3346
+        },
+        {
+          "group_value": "Prospect Heights",
+          "sample_count": 19
+        },
+        {
+          "group_value": "Prospect Park",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Prospect-Lefferts Gardens",
+          "sample_count": 49
+        },
+        {
+          "group_value": "Queens Village",
+          "sample_count": 13
+        },
+        {
+          "group_value": "Queensboro Hill",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Queensbridge/Ravenswood",
+          "sample_count": 22
+        },
+        {
+          "group_value": "Randalls Island",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Red Hook",
+          "sample_count": 19
+        },
+        {
+          "group_value": "Rego Park",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Richmond Hill",
+          "sample_count": 28
+        },
+        {
+          "group_value": "Ridgewood",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Riverdale/North Riverdale/Fieldston",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Rockaway Park",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Roosevelt Island",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Rosedale",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Saint Albans",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Saint Michaels Cemetery/Woodside",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Schuylerville/Edgewater Park",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Seaport",
+          "sample_count": 183
+        },
+        {
+          "group_value": "Sheepshead Bay",
+          "sample_count": 13
+        },
+        {
+          "group_value": "SoHo",
+          "sample_count": 862
+        },
+        {
+          "group_value": "Soundview/Bruckner",
+          "sample_count": 4
+        },
+        {
+          "group_value": "Soundview/Castle Hill",
+          "sample_count": 21
+        },
+        {
+          "group_value": "South Jamaica",
+          "sample_count": 26
+        },
+        {
+          "group_value": "South Ozone Park",
+          "sample_count": 41
+        },
+        {
+          "group_value": "South Williamsburg",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Springfield Gardens North",
+          "sample_count": 8
+        },
+        {
+          "group_value": "Springfield Gardens South",
+          "sample_count": 16
+        },
+        {
+          "group_value": "Spuyten Duyvil/Kingsbridge",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Starrett City",
+          "sample_count": 19
+        },
+        {
+          "group_value": "Steinway",
+          "sample_count": 28
+        },
+        {
+          "group_value": "Stuy Town/Peter Cooper Village",
+          "sample_count": 133
+        },
+        {
+          "group_value": "Stuyvesant Heights",
+          "sample_count": 40
+        },
+        {
+          "group_value": "Sunnyside",
+          "sample_count": 83
+        },
+        {
+          "group_value": "Sunset Park East",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Sunset Park West",
+          "sample_count": 16
+        },
+        {
+          "group_value": "Sutton Place/Turtle Bay North",
+          "sample_count": 1795
+        },
+        {
+          "group_value": "Times Sq/Theatre District",
+          "sample_count": 3443
+        },
+        {
+          "group_value": "TriBeCa/Civic Center",
+          "sample_count": 1300
+        },
+        {
+          "group_value": "Two Bridges/Seward Park",
+          "sample_count": 138
+        },
+        {
+          "group_value": "UN/Turtle Bay South",
+          "sample_count": 1086
+        },
+        {
+          "group_value": "Union Sq",
+          "sample_count": 2738
+        },
+        {
+          "group_value": "University Heights/Morris Heights",
+          "sample_count": 11
+        },
+        {
+          "group_value": "Upper East Side North",
+          "sample_count": 4432
+        },
+        {
+          "group_value": "Upper East Side South",
+          "sample_count": 5072
+        },
+        {
+          "group_value": "Upper West Side North",
+          "sample_count": 1989
+        },
+        {
+          "group_value": "Upper West Side South",
+          "sample_count": 2980
+        },
+        {
+          "group_value": "Van Cortlandt Park",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Van Cortlandt Village",
+          "sample_count": 9
+        },
+        {
+          "group_value": "Van Nest/Morris Park",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Washington Heights North",
+          "sample_count": 14
+        },
+        {
+          "group_value": "Washington Heights South",
+          "sample_count": 78
+        },
+        {
+          "group_value": "West Chelsea/Hudson Yards",
+          "sample_count": 1732
+        },
+        {
+          "group_value": "West Concourse",
+          "sample_count": 16
+        },
+        {
+          "group_value": "West Farms/Bronx River",
+          "sample_count": 10
+        },
+        {
+          "group_value": "West Village",
+          "sample_count": 2301
+        },
+        {
+          "group_value": "Westchester Village/Unionport",
+          "sample_count": 5
+        },
+        {
+          "group_value": "Whitestone",
+          "sample_count": 1
+        },
+        {
+          "group_value": "Williamsbridge/Olinville",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Williamsburg (North Side)",
+          "sample_count": 96
+        },
+        {
+          "group_value": "Williamsburg (South Side)",
+          "sample_count": 58
+        },
+        {
+          "group_value": "Windsor Terrace",
+          "sample_count": 7
+        },
+        {
+          "group_value": "Woodhaven",
+          "sample_count": 10
+        },
+        {
+          "group_value": "Woodlawn/Wakefield",
+          "sample_count": 3
+        },
+        {
+          "group_value": "Woodside",
+          "sample_count": 24
+        },
+        {
+          "group_value": "World Trade Center",
+          "sample_count": 529
+        },
+        {
+          "group_value": "Yorkville East",
+          "sample_count": 1355
+        },
+        {
+          "group_value": "Yorkville West",
+          "sample_count": 1849
+        }
+      ]
+    }
+  },
+  "exact_duplicate_leakage_risk": "Chronological half-open windows are disjoint. A row cannot occur in more than one split; no source row is duplicated between the materialized samples."
+}

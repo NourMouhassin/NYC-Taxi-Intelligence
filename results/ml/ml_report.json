@@ -1,0 +1,1339 @@
+{
+  "sprint": "Sprint 4 - Machine Learning: Pre-trip Taxi Fare Prediction",
+  "research_question": "Can fare_amount be predicted from information available before the journey begins?",
+  "target": {
+    "column": "fare_amount",
+    "definition": "TLC time-and-distance fare calculated by the meter.",
+    "unit": "USD per trip",
+    "eligibility": "Existing Sprint 2 fare_prediction_eligible flag: valid 2024 pickup, non-reversed timestamps, positive distance and duration, non-negative fare, and conservative distance/duration/speed bounds."
+  },
+  "target_scope_audit": {
+    "fare_amount_definition": "The TLC dictionary defines fare_amount as the time-and-distance fare calculated by the meter.",
+    "total_amount_distinction": "total_amount is the total amount charged to passengers and does not include cash tips; it is not driver income or profit.",
+    "other_charge_distinctions": {
+      "tip_amount": "Automatically populated for credit-card tips; cash tips are not included.",
+      "tolls_amount": "Total amount of tolls paid in the trip.",
+      "Airport_fee": "Fee for pickup at LaGuardia and John F. Kennedy Airports in the dictionary."
+    },
+    "ratecode_distribution": [
+      {
+        "ratecode": "1",
+        "eligible_count": 33840268,
+        "mean_fare": 16.78967946058604,
+        "min_fare": 0.0,
+        "max_fare": 335544.44
+      },
+      {
+        "ratecode": "2",
+        "eligible_count": 1330263,
+        "mean_fare": 69.95920309743258,
+        "min_fare": 0.0,
+        "max_fare": 100.88
+      },
+      {
+        "ratecode": "3",
+        "eligible_count": 116073,
+        "mean_fare": 87.74355129961411,
+        "min_fare": 0.0,
+        "max_fare": 370.9
+      },
+      {
+        "ratecode": "4",
+        "eligible_count": 95837,
+        "mean_fare": 113.44483758882069,
+        "min_fare": 0.0,
+        "max_fare": 719.8
+      },
+      {
+        "ratecode": "5",
+        "eligible_count": 161636,
+        "mean_fare": 78.36352569972186,
+        "min_fare": 0.0,
+        "max_fare": 999.0
+      },
+      {
+        "ratecode": "6",
+        "eligible_count": 19,
+        "mean_fare": 3.3684210526315788,
+        "min_fare": 0.0,
+        "max_fare": 5.5
+      },
+      {
+        "ratecode": "99",
+        "eligible_count": 437997,
+        "mean_fare": 33.77418416107885,
+        "min_fare": 0.0,
+        "max_fare": 104.5
+      },
+      {
+        "ratecode": "<MISSING>",
+        "eligible_count": 3694816,
+        "mean_fare": 20.500541071575384,
+        "min_fare": 0.0,
+        "max_fare": 511.82
+      }
+    ],
+    "airport_proxy_distribution": [
+      {
+        "group_value": "airport_proxy",
+        "eligible_count": 4010173,
+        "mean_fare": 57.20369748386095,
+        "airport_fee_observed": 0.9762391797062122
+      },
+      {
+        "group_value": "non_airport_proxy",
+        "eligible_count": 35666736,
+        "mean_fare": 15.591465624733434,
+        "airport_fee_observed": 0.8990787662767908
+      }
+    ],
+    "treatment": "All non-negative target rows satisfying the existing Sprint 2 eligibility rule are retained, including fixed airport fares and unusual rate-code records. RatecodeID, Airport_fee, and post-trip charges are excluded from model inputs; airport performance is evaluated as a subgroup."
+  },
+  "feature_whitelist": [
+    "PULocationID",
+    "DOLocationID",
+    "pickup_hour",
+    "pickup_weekday",
+    "pickup_month",
+    "is_weekend",
+    "pickup_hour_sin",
+    "pickup_hour_cos",
+    "pickup_weekday_sin",
+    "pickup_weekday_cos",
+    "pickup_month_sin",
+    "pickup_month_cos",
+    "centroid_distance_km"
+  ],
+  "leakage_prevention": {
+    "prohibited_features": [
+      "Airport_fee",
+      "RatecodeID",
+      "average_speed_kmh",
+      "congestion_surcharge",
+      "demand_eligible",
+      "dropoff_timestamp",
+      "extra",
+      "fare_amount",
+      "fare_per_mile",
+      "fare_prediction_eligible",
+      "improvement_surcharge",
+      "mta_tax",
+      "passenger_count",
+      "payment_type",
+      "revenue_eligible",
+      "spatial_eligible",
+      "tip_amount",
+      "tip_percentage",
+      "tolls_amount",
+      "total_amount",
+      "tpep_dropoff_datetime",
+      "trip_distance",
+      "trip_distance_km",
+      "trip_duration_minutes",
+      "valid_pickup_2024"
+    ],
+    "destination_proxy_assumption": "DOLocationID and centroid distance use recorded destination-zone information as a pre-trip proxy; this assumption must hold for operational use.",
+    "preprocessing_fit_scope": "Only the training sample; validation and test are transform-only.",
+    "historical_features": "No future or post-trip historical aggregates were used.",
+    "target_in_features": false,
+    "eligibility_flags_in_features": false,
+    "ratecode_in_features": false
+  },
+  "chronological_split": {
+    "bounds": {
+      "train": {
+        "start_inclusive": "2024-01-01T00:00:00",
+        "end_exclusive": "2024-10-01T00:00:00"
+      },
+      "validation": {
+        "start_inclusive": "2024-10-01T00:00:00",
+        "end_exclusive": "2024-11-01T00:00:00"
+      },
+      "test": {
+        "start_inclusive": "2024-11-01T00:00:00",
+        "end_exclusive": "2025-01-01T00:00:00"
+      }
+    },
+    "sample_sizes": {
+      "train": 200000,
+      "validation": 50000,
+      "test": 100000
+    },
+    "population_sizes": {
+      "train": 28973041,
+      "validation": 3679480,
+      "test": 7024388
+    },
+    "sampling_method": "Exact-size deterministic DuckDB hash-filtered candidate sample within each half-open chronological partition. A fixed hash filter creates about 2.2 times the requested rows, then stable hash ordering and LIMIT select the exact sample; the same materialized sample is reused for every model.",
+    "seed": 2024
+  },
+  "metrics_definitions": {
+    "mae": "mean(|prediction - actual|); typical absolute USD error; primary selection metric.",
+    "rmse": "sqrt(mean((prediction - actual)^2)); penalizes larger errors more strongly than MAE.",
+    "r2": "1 - SSE/SST; variance-relative fit statistic; a high R-squared alone does not prove model quality.",
+    "median_absolute_error": "median(|prediction - actual|); robust typical absolute error.",
+    "mean_signed_error": "mean(prediction - actual); positive values indicate overprediction on average.",
+    "improvement_over_baseline_pct": "100 * (baseline MAE - model MAE) / baseline MAE."
+  },
+  "validation_results": [
+    {
+      "model_family": "DummyRegressor",
+      "candidate_id": "mean",
+      "split": "validation",
+      "sample_count": 50000,
+      "mae": 11.736442897215998,
+      "rmse": 18.21635946254876,
+      "r2": -0.001838044093426472,
+      "median_absolute_error": 8.9365004,
+      "mean_signed_error": -0.7802626000000007,
+      "improvement_over_baseline_pct": 0.0,
+      "fit_time_seconds": 0.00043404200187069364,
+      "prediction_time_seconds": 4.462500146473758e-05,
+      "model_size_bytes": 6157,
+      "selected_candidate_for_family": true,
+      "selected_final_model": false
+    },
+    {
+      "model_family": "Ridge",
+      "candidate_id": "alpha_1",
+      "split": "validation",
+      "sample_count": 50000,
+      "mae": 4.266365439241029,
+      "rmse": 8.031906410313578,
+      "r2": 0.8052346825184589,
+      "median_absolute_error": 3.0425809860229496,
+      "mean_signed_error": 0.4525831642456055,
+      "improvement_over_baseline_pct": 63.648564760170615,
+      "fit_time_seconds": 0.12834758299868554,
+      "prediction_time_seconds": 0.003245040999900084,
+      "model_size_bytes": 8344,
+      "selected_candidate_for_family": false,
+      "selected_final_model": false
+    },
+    {
+      "model_family": "Ridge",
+      "candidate_id": "alpha_10",
+      "split": "validation",
+      "sample_count": 50000,
+      "mae": 4.261943487459564,
+      "rmse": 8.03252491229528,
+      "r2": 0.8052046853131059,
+      "median_absolute_error": 3.0373208045959466,
+      "mean_signed_error": 0.44214778931808474,
+      "improvement_over_baseline_pct": 63.68624186404435,
+      "fit_time_seconds": 0.12897095899825217,
+      "prediction_time_seconds": 0.0005337080001481809,
+      "model_size_bytes": 8344,
+      "selected_candidate_for_family": true,
+      "selected_final_model": false
+    },
+    {
+      "model_family": "RandomForestRegressor",
+      "candidate_id": "compact",
+      "split": "validation",
+      "sample_count": 50000,
+      "mae": 3.8397066779264297,
+      "rmse": 7.902640527221779,
+      "r2": 0.81145335925705,
+      "median_absolute_error": 2.511340050006817,
+      "mean_signed_error": -0.4356537465398862,
+      "improvement_over_baseline_pct": 67.28389758674457,
+      "fit_time_seconds": 13.29361129100289,
+      "prediction_time_seconds": 0.05135070799951791,
+      "model_size_bytes": 4498674,
+      "selected_candidate_for_family": false,
+      "selected_final_model": false
+    },
+    {
+      "model_family": "RandomForestRegressor",
+      "candidate_id": "deeper",
+      "split": "validation",
+      "sample_count": 50000,
+      "mae": 3.7618367562667885,
+      "rmse": 7.8185811306129125,
+      "r2": 0.8154431204677791,
+      "median_absolute_error": 2.4388225036938254,
+      "mean_signed_error": -0.32885420940558135,
+      "improvement_over_baseline_pct": 67.94738585437045,
+      "fit_time_seconds": 34.67621237500134,
+      "prediction_time_seconds": 0.07393812499867636,
+      "model_size_bytes": 20468577,
+      "selected_candidate_for_family": true,
+      "selected_final_model": true
+    },
+    {
+      "model_family": "XGBRegressor",
+      "candidate_id": "hist_depth4",
+      "split": "validation",
+      "sample_count": 50000,
+      "mae": 3.991870883686829,
+      "rmse": 7.90893611926292,
+      "r2": 0.8111528304552891,
+      "median_absolute_error": 2.6321504592895506,
+      "mean_signed_error": -0.28515076466369627,
+      "improvement_over_baseline_pct": 65.98738716111556,
+      "fit_time_seconds": 63.670699457998126,
+      "prediction_time_seconds": 0.029823333999956958,
+      "model_size_bytes": 139467,
+      "selected_candidate_for_family": false,
+      "selected_final_model": false
+    },
+    {
+      "model_family": "XGBRegressor",
+      "candidate_id": "hist_depth5",
+      "split": "validation",
+      "sample_count": 50000,
+      "mae": 3.9174839953796385,
+      "rmse": 7.833354252020969,
+      "r2": 0.8147450252583662,
+      "median_absolute_error": 2.5709813117980946,
+      "mean_signed_error": -0.1960196895103454,
+      "improvement_over_baseline_pct": 66.62119835040559,
+      "fit_time_seconds": 98.22430608300056,
+      "prediction_time_seconds": 0.06293879199802177,
+      "model_size_bytes": 284716,
+      "selected_candidate_for_family": true,
+      "selected_final_model": false
+    }
+  ],
+  "test_results": [
+    {
+      "model_family": "DummyRegressor",
+      "candidate_id": "mean",
+      "split": "test",
+      "sample_count": 100000,
+      "mae": 11.585570609832,
+      "rmse": 17.62515287044103,
+      "r2": -0.00039954056308677544,
+      "median_absolute_error": 8.9365004,
+      "mean_signed_error": -0.3522302000000006,
+      "improvement_over_baseline_pct": 0.0,
+      "fit_time_seconds": 0.00043404200187069364,
+      "prediction_time_seconds": 3.900000228895806e-05,
+      "model_size_bytes": 6157,
+      "selected_candidate_for_family": true,
+      "selected_final_model": false
+    },
+    {
+      "model_family": "Ridge",
+      "candidate_id": "alpha_10",
+      "split": "test",
+      "sample_count": 100000,
+      "mae": 4.737664448823929,
+      "rmse": 7.994221412080911,
+      "r2": 0.7941930466402529,
+      "median_absolute_error": 3.6576384544372553,
+      "mean_signed_error": 1.3403812316745758,
+      "improvement_over_baseline_pct": 59.107198010572326,
+      "fit_time_seconds": 0.12897095899825217,
+      "prediction_time_seconds": 0.0012302499999350403,
+      "model_size_bytes": 8344,
+      "selected_candidate_for_family": true,
+      "selected_final_model": false
+    },
+    {
+      "model_family": "RandomForestRegressor",
+      "candidate_id": "deeper",
+      "split": "test",
+      "sample_count": 100000,
+      "mae": 3.951629087580737,
+      "rmse": 7.7934751200814905,
+      "r2": 0.8043994799136961,
+      "median_absolute_error": 2.4910858310749964,
+      "mean_signed_error": -0.6537256022814633,
+      "improvement_over_baseline_pct": 65.89180437753132,
+      "fit_time_seconds": 34.67621237500134,
+      "prediction_time_seconds": 0.15657129200189956,
+      "model_size_bytes": 20468577,
+      "selected_candidate_for_family": true,
+      "selected_final_model": true
+    },
+    {
+      "model_family": "XGBRegressor",
+      "candidate_id": "hist_depth5",
+      "split": "test",
+      "sample_count": 100000,
+      "mae": 4.096771626917077,
+      "rmse": 7.794474082304405,
+      "r2": 0.8043493328226237,
+      "median_absolute_error": 2.634727115631103,
+      "mean_signed_error": -0.5230645055776597,
+      "improvement_over_baseline_pct": 64.63901723200077,
+      "fit_time_seconds": 98.22430608300056,
+      "prediction_time_seconds": 0.13297500000044238,
+      "model_size_bytes": 284716,
+      "selected_candidate_for_family": true,
+      "selected_final_model": false
+    }
+  ],
+  "selection": {
+    "family_validation_mae": {
+      "DummyRegressor": 11.736442897215998,
+      "Ridge": 4.261943487459564,
+      "RandomForestRegressor": 3.7618367562667885,
+      "XGBRegressor": 3.9174839953796385
+    },
+    "selected_model_family": "RandomForestRegressor",
+    "selected_candidate_id": "deeper",
+    "selection_metric": "validation MAE",
+    "selection_rule": "Minimum validation MAE across the fitted candidate winners; the final test set was not used for selection.",
+    "baseline_validation_mae": 11.736442897215998
+  },
+  "subgroup_metrics": [
+    {
+      "dimension": "pickup_borough",
+      "group": "<MISSING>",
+      "sample_count": 21,
+      "mae": 65.6708155208022,
+      "rmse": 92.96517039569656,
+      "r2": -0.09530462325074374,
+      "median_absolute_error": 45.47820693346509,
+      "mean_signed_error": -16.366226747987092,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_borough",
+      "group": "Bronx",
+      "sample_count": 316,
+      "mae": 6.066668276573807,
+      "rmse": 10.652213349860927,
+      "r2": 0.6522127223318697,
+      "median_absolute_error": 4.342179365056765,
+      "mean_signed_error": 1.314677154635097,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_borough",
+      "group": "Brooklyn",
+      "sample_count": 1655,
+      "mae": 6.041949289877179,
+      "rmse": 9.711419795011903,
+      "r2": 0.6018878053683333,
+      "median_absolute_error": 4.187789390547557,
+      "mean_signed_error": -0.6707372536235868,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_borough",
+      "group": "EWR",
+      "sample_count": 1,
+      "mae": 78.05348752518194,
+      "rmse": 78.05348752518194,
+      "r2": null,
+      "median_absolute_error": 78.05348752518194,
+      "mean_signed_error": -78.05348752518194,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_borough",
+      "group": "Manhattan",
+      "sample_count": 89148,
+      "mae": 3.5381017277920055,
+      "rmse": 5.915634875483313,
+      "r2": 0.770096809011614,
+      "median_absolute_error": 2.4611762860875066,
+      "mean_signed_error": -0.6744790940648843,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_borough",
+      "group": "Queens",
+      "sample_count": 8600,
+      "mae": 7.3307660312559815,
+      "rmse": 17.031578941883193,
+      "r2": 0.5474533087786617,
+      "median_absolute_error": 3.041429188616874,
+      "mean_signed_error": -0.5618398238027538,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_borough",
+      "group": "Staten Island",
+      "sample_count": 3,
+      "mae": 13.778604452406649,
+      "rmse": 19.586971860280745,
+      "r2": -6.742315748838304,
+      "median_absolute_error": 4.37667427296309,
+      "mean_signed_error": 13.778604452406649,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_borough",
+      "group": "Unknown",
+      "sample_count": 256,
+      "mae": 12.846321809012986,
+      "rmse": 17.543913217888935,
+      "r2": 0.006188607831961623,
+      "median_absolute_error": 10.65938033446766,
+      "mean_signed_error": 2.588926343795637,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "airport_proxy",
+      "group": "airport_proxy",
+      "sample_count": 9553,
+      "mae": 6.757486190624036,
+      "rmse": 16.067579855026302,
+      "r2": 0.5403641138652278,
+      "median_absolute_error": 2.56197673675576,
+      "mean_signed_error": -0.4535067239085466,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "airport_proxy",
+      "group": "non_airport_proxy",
+      "sample_count": 90447,
+      "mae": 3.6552748369657624,
+      "rmse": 6.315524041104098,
+      "r2": 0.649516677326781,
+      "median_absolute_error": 2.4910858310749964,
+      "mean_signed_error": -0.6748726933413822,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "fare_range",
+      "group": "10-20",
+      "sample_count": 42989,
+      "mae": 2.6560966276346494,
+      "rmse": 3.4974388146101156,
+      "r2": -0.44548559396715803,
+      "median_absolute_error": 2.1608162943671907,
+      "mean_signed_error": -0.47414733341762927,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "fare_range",
+      "group": "20-40",
+      "sample_count": 20612,
+      "mae": 5.716414114754024,
+      "rmse": 8.189117666938323,
+      "r2": -1.31689910583543,
+      "median_absolute_error": 4.5617350256484706,
+      "mean_signed_error": -3.168721275308656,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "fare_range",
+      "group": "40-60",
+      "sample_count": 5012,
+      "mae": 7.7682693089613,
+      "rmse": 12.316112760694695,
+      "r2": -3.9972368082815892,
+      "median_absolute_error": 5.216623919541053,
+      "mean_signed_error": -2.4475926078096326,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "fare_range",
+      "group": "60+",
+      "sample_count": 5326,
+      "mae": 10.214001347321007,
+      "rmse": 23.383374204944886,
+      "r2": -0.14358709489019406,
+      "median_absolute_error": 0.8074686840522247,
+      "mean_signed_error": -6.51204440469637,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "fare_range",
+      "group": "<10",
+      "sample_count": 26061,
+      "mae": 2.6790570640816602,
+      "rmse": 4.350667352464114,
+      "r2": -6.28510917929034,
+      "median_absolute_error": 2.1342180436768814,
+      "mean_signed_error": 2.5814329866298644,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "00:00",
+      "sample_count": 2962,
+      "mae": 3.744226633115,
+      "rmse": 7.347089100668681,
+      "r2": 0.817522061758275,
+      "median_absolute_error": 2.2926048872351563,
+      "mean_signed_error": -0.018436253817264603,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "01:00",
+      "sample_count": 1924,
+      "mae": 3.362576577666277,
+      "rmse": 6.630265806187845,
+      "r2": 0.823477609894268,
+      "median_absolute_error": 2.200032207086684,
+      "mean_signed_error": 0.06848276693058185,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "02:00",
+      "sample_count": 1219,
+      "mae": 3.438796999136758,
+      "rmse": 8.220943186680183,
+      "r2": 0.6624575044648686,
+      "median_absolute_error": 2.1775639954933474,
+      "mean_signed_error": 0.2786745108190444,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "03:00",
+      "sample_count": 772,
+      "mae": 3.637983181847629,
+      "rmse": 6.893857726465528,
+      "r2": 0.7655514011127359,
+      "median_absolute_error": 2.3133297887404174,
+      "mean_signed_error": 0.4720279245529969,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "04:00",
+      "sample_count": 580,
+      "mae": 4.401587851045869,
+      "rmse": 8.52371976675477,
+      "r2": 0.8336271520344032,
+      "median_absolute_error": 2.40414812011966,
+      "mean_signed_error": 0.37934074951581775,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "05:00",
+      "sample_count": 678,
+      "mae": 4.514019857536248,
+      "rmse": 10.578410625601927,
+      "r2": 0.8310355116824739,
+      "median_absolute_error": 2.5138015485051035,
+      "mean_signed_error": 0.32832632756728997,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "06:00",
+      "sample_count": 1342,
+      "mae": 3.7002683933276055,
+      "rmse": 8.782438794616269,
+      "r2": 0.8461724451183417,
+      "median_absolute_error": 2.0621051978332576,
+      "mean_signed_error": 0.3571712399577469,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "07:00",
+      "sample_count": 2696,
+      "mae": 3.439617160004835,
+      "rmse": 6.260305350745109,
+      "r2": 0.8838165368094442,
+      "median_absolute_error": 2.2895366545860014,
+      "mean_signed_error": -0.21507631957289944,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "08:00",
+      "sample_count": 3686,
+      "mae": 3.750499586472514,
+      "rmse": 6.761157422787844,
+      "r2": 0.8190534682462275,
+      "median_absolute_error": 2.52336965955521,
+      "mean_signed_error": 0.2821544131183047,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "09:00",
+      "sample_count": 4086,
+      "mae": 3.5084758696042475,
+      "rmse": 6.281318348529896,
+      "r2": 0.8322788002999396,
+      "median_absolute_error": 2.5200235059382736,
+      "mean_signed_error": 0.38610756605023594,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "10:00",
+      "sample_count": 4538,
+      "mae": 3.932639314124682,
+      "rmse": 9.127334362421808,
+      "r2": 0.7594694964008631,
+      "median_absolute_error": 2.578258952155754,
+      "mean_signed_error": -0.18177123486553934,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "11:00",
+      "sample_count": 4940,
+      "mae": 4.0138120918356925,
+      "rmse": 7.796773480561968,
+      "r2": 0.7701875333836549,
+      "median_absolute_error": 2.6360590090007863,
+      "mean_signed_error": -0.7620466771845736,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "12:00",
+      "sample_count": 5389,
+      "mae": 4.0988126099475135,
+      "rmse": 7.972515500171348,
+      "r2": 0.7937079086752568,
+      "median_absolute_error": 2.6116814637269883,
+      "mean_signed_error": -0.7061603951181921,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "13:00",
+      "sample_count": 5701,
+      "mae": 4.091407646995795,
+      "rmse": 7.348560064131299,
+      "r2": 0.8375279779129312,
+      "median_absolute_error": 2.53458271680009,
+      "mean_signed_error": -0.9915187726502197,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "14:00",
+      "sample_count": 5984,
+      "mae": 4.128581931358566,
+      "rmse": 7.86897574396985,
+      "r2": 0.82846261873328,
+      "median_absolute_error": 2.5691307694476677,
+      "mean_signed_error": -0.9817269626365657,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "15:00",
+      "sample_count": 6309,
+      "mae": 4.211706195628533,
+      "rmse": 7.7205960430583636,
+      "r2": 0.8368957821921492,
+      "median_absolute_error": 2.622027917401965,
+      "mean_signed_error": -1.122236033376408,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "16:00",
+      "sample_count": 6247,
+      "mae": 4.350724826548757,
+      "rmse": 7.874313387713453,
+      "r2": 0.8373784316459801,
+      "median_absolute_error": 2.5821510686854463,
+      "mean_signed_error": -1.2302165220732206,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "17:00",
+      "sample_count": 6611,
+      "mae": 4.424616484834809,
+      "rmse": 8.042714840930564,
+      "r2": 0.7766504778637074,
+      "median_absolute_error": 2.667098376169135,
+      "mean_signed_error": -1.2847178446757346,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "18:00",
+      "sample_count": 6964,
+      "mae": 3.9714183784378387,
+      "rmse": 7.779063985577101,
+      "r2": 0.777385528482008,
+      "median_absolute_error": 2.4925448868624214,
+      "mean_signed_error": -0.759928475957666,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "19:00",
+      "sample_count": 6084,
+      "mae": 3.885211426930032,
+      "rmse": 7.858181500308001,
+      "r2": 0.7772132659951345,
+      "median_absolute_error": 2.440810492805597,
+      "mean_signed_error": -0.8118681070221616,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "20:00",
+      "sample_count": 5796,
+      "mae": 3.7690638997564667,
+      "rmse": 7.433090665640767,
+      "r2": 0.8112636497702264,
+      "median_absolute_error": 2.3369279673577283,
+      "mean_signed_error": -1.022366524655384,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "21:00",
+      "sample_count": 5890,
+      "mae": 3.6731882771258477,
+      "rmse": 6.996449301347729,
+      "r2": 0.8006238650922846,
+      "median_absolute_error": 2.3592044812665387,
+      "mean_signed_error": -0.8297255787957685,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "22:00",
+      "sample_count": 5444,
+      "mae": 3.7976133413410533,
+      "rmse": 7.36347506969585,
+      "r2": 0.8022152460750063,
+      "median_absolute_error": 2.396055872515395,
+      "mean_signed_error": -0.6413225508907755,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "pickup_hour",
+      "group": "23:00",
+      "sample_count": 4158,
+      "mae": 3.9310706227956698,
+      "rmse": 10.543538926993664,
+      "r2": 0.6891411805158096,
+      "median_absolute_error": 2.410627364367161,
+      "mean_signed_error": -0.3360134462943887,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "test_month",
+      "group": "11",
+      "sample_count": 49757,
+      "mae": 3.6632723362783888,
+      "rmse": 7.050115925430046,
+      "r2": 0.828674727910814,
+      "median_absolute_error": 2.423114945413589,
+      "mean_signed_error": -0.22820480923584105,
+      "improvement_over_baseline_pct": null
+    },
+    {
+      "dimension": "test_month",
+      "group": "12",
+      "sample_count": 50243,
+      "mae": 4.237196567121191,
+      "rmse": 8.465556178384135,
+      "r2": 0.7831506911110822,
+      "median_absolute_error": 2.571401560451158,
+      "mean_signed_error": -1.0751303372608838,
+      "improvement_over_baseline_pct": null
+    }
+  ],
+  "feature_importance_top_20": [
+    {
+      "feature": "numeric__centroid_distance_km",
+      "source_feature": "centroid_distance_km",
+      "importance": 0.6556568173603236,
+      "rank": 1,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "categorical__PULocationID_132",
+      "source_feature": "PULocationID",
+      "importance": 0.13752602868763603,
+      "rank": 2,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "categorical__DOLocationID_265",
+      "source_feature": "DOLocationID",
+      "importance": 0.08569096143009611,
+      "rank": 3,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "categorical__DOLocationID_1",
+      "source_feature": "DOLocationID",
+      "importance": 0.013175572715954409,
+      "rank": 4,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "categorical__DOLocationID_132",
+      "source_feature": "DOLocationID",
+      "importance": 0.012906392892394878,
+      "rank": 5,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "categorical__PULocationID_138",
+      "source_feature": "PULocationID",
+      "importance": 0.01087693233950915,
+      "rank": 6,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__pickup_hour_cos",
+      "source_feature": "pickup_hour_cos",
+      "importance": 0.008801830015765415,
+      "rank": 7,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__pickup_hour",
+      "source_feature": "pickup_hour",
+      "importance": 0.008670488729076838,
+      "rank": 8,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__pickup_hour_sin",
+      "source_feature": "pickup_hour_sin",
+      "importance": 0.007041259756214027,
+      "rank": 9,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__pickup_weekday_sin",
+      "source_feature": "pickup_weekday_sin",
+      "importance": 0.006104342006720263,
+      "rank": 10,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__missingindicator_centroid_distance_km",
+      "source_feature": "centroid_distance_km",
+      "importance": 0.00579030874821764,
+      "rank": 11,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__pickup_weekday",
+      "source_feature": "pickup_weekday",
+      "importance": 0.005537260044443224,
+      "rank": 12,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__pickup_month",
+      "source_feature": "pickup_month",
+      "importance": 0.00531024606616588,
+      "rank": 13,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__pickup_month_sin",
+      "source_feature": "pickup_month_sin",
+      "importance": 0.004783189397506637,
+      "rank": 14,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__pickup_month_cos",
+      "source_feature": "pickup_month_cos",
+      "importance": 0.004615386933368657,
+      "rank": 15,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "numeric__pickup_weekday_cos",
+      "source_feature": "pickup_weekday_cos",
+      "importance": 0.0036388708436097287,
+      "rank": 16,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "categorical__DOLocationID_138",
+      "source_feature": "DOLocationID",
+      "importance": 0.002605992053551003,
+      "rank": 17,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "categorical__PULocationID_10",
+      "source_feature": "PULocationID",
+      "importance": 0.001200841367260159,
+      "rank": 18,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "categorical__PULocationID_265",
+      "source_feature": "PULocationID",
+      "importance": 0.0010133950998199317,
+      "rank": 19,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    },
+    {
+      "feature": "categorical__DOLocationID_264",
+      "source_feature": "DOLocationID",
+      "importance": 0.0007312185500712093,
+      "rank": 20,
+      "method": "model_feature_importances; descriptive, not causal",
+      "model_family": "RandomForestRegressor"
+    }
+  ],
+  "feature_importance_note": "Importance is model-specific descriptive association in this fitted sample, not causal influence or a deployment guarantee.",
+  "systematic_error_investigation": {
+    "largest_subgroup_mae": [
+      {
+        "dimension": "pickup_borough",
+        "group": "EWR",
+        "sample_count": 1,
+        "mae": 78.05348752518194,
+        "rmse": 78.05348752518194,
+        "r2": null,
+        "median_absolute_error": 78.05348752518194,
+        "mean_signed_error": -78.05348752518194,
+        "improvement_over_baseline_pct": null
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "<MISSING>",
+        "sample_count": 21,
+        "mae": 65.6708155208022,
+        "rmse": 92.96517039569656,
+        "r2": -0.09530462325074374,
+        "median_absolute_error": 45.47820693346509,
+        "mean_signed_error": -16.366226747987092,
+        "improvement_over_baseline_pct": null
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "Staten Island",
+        "sample_count": 3,
+        "mae": 13.778604452406649,
+        "rmse": 19.586971860280745,
+        "r2": -6.742315748838304,
+        "median_absolute_error": 4.37667427296309,
+        "mean_signed_error": 13.778604452406649,
+        "improvement_over_baseline_pct": null
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "Unknown",
+        "sample_count": 256,
+        "mae": 12.846321809012986,
+        "rmse": 17.543913217888935,
+        "r2": 0.006188607831961623,
+        "median_absolute_error": 10.65938033446766,
+        "mean_signed_error": 2.588926343795637,
+        "improvement_over_baseline_pct": null
+      },
+      {
+        "dimension": "fare_range",
+        "group": "60+",
+        "sample_count": 5326,
+        "mae": 10.214001347321007,
+        "rmse": 23.383374204944886,
+        "r2": -0.14358709489019406,
+        "median_absolute_error": 0.8074686840522247,
+        "mean_signed_error": -6.51204440469637,
+        "improvement_over_baseline_pct": null
+      },
+      {
+        "dimension": "fare_range",
+        "group": "40-60",
+        "sample_count": 5012,
+        "mae": 7.7682693089613,
+        "rmse": 12.316112760694695,
+        "r2": -3.9972368082815892,
+        "median_absolute_error": 5.216623919541053,
+        "mean_signed_error": -2.4475926078096326,
+        "improvement_over_baseline_pct": null
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "Queens",
+        "sample_count": 8600,
+        "mae": 7.3307660312559815,
+        "rmse": 17.031578941883193,
+        "r2": 0.5474533087786617,
+        "median_absolute_error": 3.041429188616874,
+        "mean_signed_error": -0.5618398238027538,
+        "improvement_over_baseline_pct": null
+      },
+      {
+        "dimension": "airport_proxy",
+        "group": "airport_proxy",
+        "sample_count": 9553,
+        "mae": 6.757486190624036,
+        "rmse": 16.067579855026302,
+        "r2": 0.5403641138652278,
+        "median_absolute_error": 2.56197673675576,
+        "mean_signed_error": -0.4535067239085466,
+        "improvement_over_baseline_pct": null
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "Bronx",
+        "sample_count": 316,
+        "mae": 6.066668276573807,
+        "rmse": 10.652213349860927,
+        "r2": 0.6522127223318697,
+        "median_absolute_error": 4.342179365056765,
+        "mean_signed_error": 1.314677154635097,
+        "improvement_over_baseline_pct": null
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "Brooklyn",
+        "sample_count": 1655,
+        "mae": 6.041949289877179,
+        "rmse": 9.711419795011903,
+        "r2": 0.6018878053683333,
+        "median_absolute_error": 4.187789390547557,
+        "mean_signed_error": -0.6707372536235868,
+        "improvement_over_baseline_pct": null
+      }
+    ],
+    "largest_absolute_bias": [
+      {
+        "dimension": "pickup_borough",
+        "group": "EWR",
+        "sample_count": 1,
+        "mae": 78.05348752518194,
+        "rmse": 78.05348752518194,
+        "r2": null,
+        "median_absolute_error": 78.05348752518194,
+        "mean_signed_error": -78.05348752518194,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 78.05348752518194
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "<MISSING>",
+        "sample_count": 21,
+        "mae": 65.6708155208022,
+        "rmse": 92.96517039569656,
+        "r2": -0.09530462325074374,
+        "median_absolute_error": 45.47820693346509,
+        "mean_signed_error": -16.366226747987092,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 16.366226747987092
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "Staten Island",
+        "sample_count": 3,
+        "mae": 13.778604452406649,
+        "rmse": 19.586971860280745,
+        "r2": -6.742315748838304,
+        "median_absolute_error": 4.37667427296309,
+        "mean_signed_error": 13.778604452406649,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 13.778604452406649
+      },
+      {
+        "dimension": "fare_range",
+        "group": "60+",
+        "sample_count": 5326,
+        "mae": 10.214001347321007,
+        "rmse": 23.383374204944886,
+        "r2": -0.14358709489019406,
+        "median_absolute_error": 0.8074686840522247,
+        "mean_signed_error": -6.51204440469637,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 6.51204440469637
+      },
+      {
+        "dimension": "fare_range",
+        "group": "20-40",
+        "sample_count": 20612,
+        "mae": 5.716414114754024,
+        "rmse": 8.189117666938323,
+        "r2": -1.31689910583543,
+        "median_absolute_error": 4.5617350256484706,
+        "mean_signed_error": -3.168721275308656,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 3.168721275308656
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "Unknown",
+        "sample_count": 256,
+        "mae": 12.846321809012986,
+        "rmse": 17.543913217888935,
+        "r2": 0.006188607831961623,
+        "median_absolute_error": 10.65938033446766,
+        "mean_signed_error": 2.588926343795637,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 2.588926343795637
+      },
+      {
+        "dimension": "fare_range",
+        "group": "<10",
+        "sample_count": 26061,
+        "mae": 2.6790570640816602,
+        "rmse": 4.350667352464114,
+        "r2": -6.28510917929034,
+        "median_absolute_error": 2.1342180436768814,
+        "mean_signed_error": 2.5814329866298644,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 2.5814329866298644
+      },
+      {
+        "dimension": "fare_range",
+        "group": "40-60",
+        "sample_count": 5012,
+        "mae": 7.7682693089613,
+        "rmse": 12.316112760694695,
+        "r2": -3.9972368082815892,
+        "median_absolute_error": 5.216623919541053,
+        "mean_signed_error": -2.4475926078096326,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 2.4475926078096326
+      },
+      {
+        "dimension": "pickup_borough",
+        "group": "Bronx",
+        "sample_count": 316,
+        "mae": 6.066668276573807,
+        "rmse": 10.652213349860927,
+        "r2": 0.6522127223318697,
+        "median_absolute_error": 4.342179365056765,
+        "mean_signed_error": 1.314677154635097,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 1.314677154635097
+      },
+      {
+        "dimension": "pickup_hour",
+        "group": "17:00",
+        "sample_count": 6611,
+        "mae": 4.424616484834809,
+        "rmse": 8.042714840930564,
+        "r2": 0.7766504778637074,
+        "median_absolute_error": 2.667098376169135,
+        "mean_signed_error": -1.2847178446757346,
+        "improvement_over_baseline_pct": null,
+        "abs_bias": 1.2847178446757346
+      }
+    ]
+  },
+  "visualizations": {
+    "model_performance_comparison": "./results/ml/figures/model_performance_comparison.json",
+    "actual_vs_predicted": "./results/ml/figures/actual_vs_predicted.json",
+    "residual_distribution": "./results/ml/figures/residual_distribution.json",
+    "residuals_vs_predicted": "./results/ml/figures/residuals_vs_predicted.json",
+    "feature_importance": "./results/ml/figures/feature_importance.json",
+    "prediction_errors_by_borough": "./results/ml/figures/prediction_errors_by_borough.json",
+    "airport_vs_non_airport": "./results/ml/figures/airport_vs_non_airport.json"
+  },
+  "limitations": [
+    "This is a fixed-sample academic experiment, not a deployment-readiness assessment.",
+    "Recorded destination is treated as a pre-trip proxy and may not be available before dispatch in every workflow.",
+    "Centroid distance is straight-line zone-centroid distance, not road-network distance or meter distance.",
+    "The fare target excludes tips, tolls, taxes, and other charges by definition; total_amount is a separate recorded customer charge.",
+    "Sampling and model sizes are conservative; results may not generalize to other years, taxi types, cities, or operational feeds.",
+    "Observed records contain fixed airport fares and unusual rate types; the model does not use RatecodeID and airport subgroup performance is reported separately."
+  ],
+  "resource_usage": {
+    "pipeline": "sprint4_ml",
+    "started_at_utc": "2026-12-06T16:20:21.625738+00:00",
+    "finished_at_utc": "2026-12-06T16:24:08.948191+00:00",
+    "wall_time_seconds": 227.31881758300005,
+    "max_rss_mb_process": 832.234375,
+    "start_resource_budget": {
+      "project_disk_usage_bytes": 3396662570,
+      "project_disk_usage_gib": 3.163388529792428,
+      "project_disk_budget_bytes": 16106127360,
+      "project_disk_budget_gib": 15.0,
+      "filesystem_free_bytes": 47584714752,
+      "filesystem_free_gib": 44.31671905517578,
+      "duckdb_memory_limit": "3GB",
+      "duckdb_temp_directory_limit_bytes": 5368709120,
+      "duckdb_temp_directory_limit": "5GB"
+    },
+    "end_resource_budget": {
+      "project_disk_usage_bytes": 3396662651,
+      "project_disk_usage_gib": 3.1633886052295566,
+      "project_disk_budget_bytes": 16106127360,
+      "project_disk_budget_gib": 15.0,
+      "filesystem_free_bytes": 47580573696,
+      "filesystem_free_gib": 44.312862396240234,
+      "duckdb_memory_limit": "3GB",
+      "duckdb_temp_directory_limit_bytes": 5368709120,
+      "duckdb_temp_directory_limit": "5GB"
+    },
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit": "5GB",
+    "duckdb_threads": 2,
+    "duckdb_temp_directory": "./data/processed/.duckdb_tmp/run-9634-b9c5777a9efe405db2b1af9f39ed6457",
+    "temporary_cleanup": {
+      "temporary_directory": "./data/processed/.duckdb_tmp/run-9634-b9c5777a9efe405db2b1af9f39ed6457",
+      "removed_paths": [],
+      "removed_bytes": 0,
+      "removed_gib": 0.0
+    },
+    "raw_sha256_unchanged": true,
+    "raw_sha256_before": {
+      "yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+      "yellow_tripdata_2024-02.parquet": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+      "yellow_tripdata_2024-03.parquet": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+      "yellow_tripdata_2024-04.parquet": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+      "yellow_tripdata_2024-05.parquet": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+      "yellow_tripdata_2024-06.parquet": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+      "yellow_tripdata_2024-07.parquet": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+      "yellow_tripdata_2024-08.parquet": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+      "yellow_tripdata_2024-09.parquet": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+      "yellow_tripdata_2024-10.parquet": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+      "yellow_tripdata_2024-11.parquet": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+      "yellow_tripdata_2024-12.parquet": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78"
+    },
+    "raw_sha256_after": {
+      "yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+      "yellow_tripdata_2024-02.parquet": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+      "yellow_tripdata_2024-03.parquet": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+      "yellow_tripdata_2024-04.parquet": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+      "yellow_tripdata_2024-05.parquet": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+      "yellow_tripdata_2024-06.parquet": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+      "yellow_tripdata_2024-07.parquet": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+      "yellow_tripdata_2024-08.parquet": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+      "yellow_tripdata_2024-09.parquet": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+      "yellow_tripdata_2024-10.parquet": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+      "yellow_tripdata_2024-11.parquet": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+      "yellow_tripdata_2024-12.parquet": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78"
+    },
+    "selected_model": "RandomForestRegressor",
+    "artifact_paths": {
+      "model_metrics": "./results/ml/model_metrics.csv",
+      "model_configurations": "./results/ml/model_configurations.json",
+      "feature_availability": "./results/ml/feature_availability.csv",
+      "sampling_report": "./results/ml/sampling_report.json",
+      "subgroup_metrics": "./results/ml/subgroup_metrics.csv",
+      "feature_importance": "./results/ml/feature_importance.csv",
+      "selected_model": "./results/ml/selected_model.joblib",
+      "figures": {
+        "model_performance_comparison": "./results/ml/figures/model_performance_comparison.json",
+        "actual_vs_predicted": "./results/ml/figures/actual_vs_predicted.json",
+        "residual_distribution": "./results/ml/figures/residual_distribution.json",
+        "residuals_vs_predicted": "./results/ml/figures/residuals_vs_predicted.json",
+        "feature_importance": "./results/ml/figures/feature_importance.json",
+        "prediction_errors_by_borough": "./results/ml/figures/prediction_errors_by_borough.json",
+        "airport_vs_non_airport": "./results/ml/figures/airport_vs_non_airport.json"
+      }
+    }
+  },
+  "verdict": "PASS"
+}

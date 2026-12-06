@@ -1,0 +1,48 @@
+{
+  "pipeline": "sprint5_forecasting",
+  "started_at_utc": "2026-12-06T17:14:51.781422+00:00",
+  "finished_at_utc": "2026-12-06T17:14:57.850769+00:00",
+  "wall_time_seconds": 6.069261540997104,
+  "max_rss_mb_process": 1723.5625,
+  "start_resource_budget": {
+    "project_disk_usage_bytes": 3426362020,
+    "project_disk_usage_gib": 3.1910482980310917,
+    "project_disk_budget_bytes": 16106127360,
+    "project_disk_budget_gib": 15.0,
+    "filesystem_free_bytes": 47680319488,
+    "filesystem_free_gib": 44.405757904052734,
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit_bytes": 5368709120,
+    "duckdb_temp_directory_limit": "5GB"
+  },
+  "end_resource_budget": {
+    "project_disk_usage_bytes": 3426359973,
+    "project_disk_usage_gib": 3.1910463916137815,
+    "project_disk_budget_bytes": 16106127360,
+    "project_disk_budget_gib": 15.0,
+    "filesystem_free_bytes": 47742050304,
+    "filesystem_free_gib": 44.46324920654297,
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit_bytes": 5368709120,
+    "duckdb_temp_directory_limit": "5GB"
+  },
+  "temporary_cleanup": {
+    "temporary_directory": "./data/processed/.duckdb_tmp/sprint5-12485-1e39fcda4e1242eea23956f6204e4dec",
+    "removed_paths": [],
+    "removed_bytes": 0,
+    "removed_gib": 0.0
+  },
+  "duckdb_memory_limit": "3GB",
+  "duckdb_temp_directory_limit": "5GB",
+  "duckdb_threads": 2,
+  "duckdb_temp_directory": "./data/processed/.duckdb_tmp/sprint5-12485-1e39fcda4e1242eea23956f6204e4dec",
+  "raw_files_unchanged": true,
+  "artifact_paths": [
+    "./results/forecasting/daily_demand.csv",
+    "./results/forecasting/forecast_metrics.csv",
+    "./results/forecasting/rolling_forecasts.csv",
+    "./results/forecasting/model_configurations.json",
+    "./results/forecasting/future_forecast.csv",
+    "./results/forecasting/forecast_report.json"
+  ]
+}

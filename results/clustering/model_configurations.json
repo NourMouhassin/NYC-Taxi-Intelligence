@@ -1,0 +1,29 @@
+{
+  "algorithm": "DBSCAN",
+  "metric": "euclidean",
+  "features": [
+    "centroid_x_km / 5",
+    "centroid_y_km / 5",
+    "zscore(log1p(eligible_trip_count))"
+  ],
+  "spatial_scale_km": 5.0,
+  "parameter_grid": [
+    {
+      "eps": 0.8,
+      "min_samples": 4
+    },
+    {
+      "eps": 1.0,
+      "min_samples": 4
+    },
+    {
+      "eps": 1.2,
+      "min_samples": 4
+    }
+  ],
+  "selected": {
+    "eps": 1.0,
+    "min_samples": 4,
+    "selection_rule": "highest silhouette score among configurations with at least two non-noise clusters"
+  }
+}

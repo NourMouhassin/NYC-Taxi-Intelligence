@@ -1,0 +1,4 @@
+eps,min_samples,cluster_count,noise_zone_count,noise_share,silhouette_score,silhouette_applicable,zone_count,total_demand
+0.8,4,3,14,0.05363984674329502,0.41491987931308383,True,261,41023463.0
+1.0,4,2,12,0.04597701149425287,0.48290217440046435,True,261,41023463.0
+1.2,4,1,5,0.019157088122605363,,False,261,41023463.0

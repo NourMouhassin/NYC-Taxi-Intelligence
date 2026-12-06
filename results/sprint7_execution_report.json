@@ -1,0 +1,38 @@
+{
+  "pipeline": "sprint7_weather",
+  "started_at_utc": "2026-12-06T17:14:59.788967+00:00",
+  "finished_at_utc": "2026-12-06T17:15:01.379669+00:00",
+  "wall_time_seconds": 1.5902349579992006,
+  "max_rss_mb_process": 1723.5625,
+  "start_resource_budget": {
+    "project_disk_usage_bytes": 3426359843,
+    "project_disk_usage_gib": 3.1910462705418468,
+    "project_disk_budget_bytes": 16106127360,
+    "project_disk_budget_gib": 15.0,
+    "filesystem_free_bytes": 47761141760,
+    "filesystem_free_gib": 44.48102951049805,
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit_bytes": 5368709120,
+    "duckdb_temp_directory_limit": "5GB"
+  },
+  "end_resource_budget": {
+    "project_disk_usage_bytes": 3426359843,
+    "project_disk_usage_gib": 3.1910462705418468,
+    "project_disk_budget_bytes": 16106127360,
+    "project_disk_budget_gib": 15.0,
+    "filesystem_free_bytes": 47761141760,
+    "filesystem_free_gib": 44.48102951049805,
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit_bytes": 5368709120,
+    "duckdb_temp_directory_limit": "5GB"
+  },
+  "duckdb_memory_limit": "3GB",
+  "duckdb_temp_directory_limit": "5GB",
+  "temporary_directory_bytes": 0,
+  "artifacts": {
+    "weather_csv": "./results/weather/weather_daily_2024.csv",
+    "joined_csv": "./results/weather/taxi_demand_weather_2024.csv",
+    "group_summary_csv": "./results/weather/rain_day_type_summary.csv",
+    "raw_noaa_json": "./results/weather/noaa_daily_summaries_2024.json"
+  }
+}

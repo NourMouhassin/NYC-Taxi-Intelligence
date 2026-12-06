@@ -1,0 +1,356 @@
+{
+  "pipeline": "sprint5_forecasting",
+  "daily_observation_count": 366,
+  "daily_date_range": {
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+  },
+  "aggregation_reconciliation": {
+    "expected_daily_observations": 366,
+    "observed_daily_rows_before_reindex": 366,
+    "missing_date_count": 0,
+    "missing_dates": [],
+    "aggregated_total_demand": 41169664,
+    "completed_total_demand": 41169664,
+    "expected_total_demand": 41169664,
+    "total_reconciles": true
+  },
+  "chronological_split": {
+    "train": {
+      "start": "2024-01-01",
+      "end": "2024-10-31",
+      "observations": 305
+    },
+    "validation": {
+      "start": "2024-11-01",
+      "end": "2024-11-30",
+      "observations": 30
+    },
+    "test": {
+      "start": "2024-12-01",
+      "end": "2024-12-31",
+      "observations": 31
+    }
+  },
+  "model_configurations": {
+    "seasonal_naive": {
+      "method": "SeasonalNaive",
+      "seasonal_period": 7,
+      "horizon": 7
+    },
+    "sarima_search": [
+      {
+        "candidate_id": "sarima_011_011_7",
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          7
+        ],
+        "trend": "n"
+      },
+      {
+        "candidate_id": "sarima_101_011_7",
+        "order": [
+          1,
+          0,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          7
+        ],
+        "trend": "n"
+      },
+      {
+        "candidate_id": "sarima_111_011_7",
+        "order": [
+          1,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          7
+        ],
+        "trend": "n"
+      },
+      {
+        "candidate_id": "sarima_011_110_7",
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          1,
+          1,
+          0,
+          7
+        ],
+        "trend": "n"
+      }
+    ],
+    "selection_rule": "Minimum validation MAE only",
+    "selected_model": {
+      "method": "SARIMA",
+      "candidate_id": "sarima_101_011_7",
+      "configuration": {
+        "candidate_id": "sarima_101_011_7",
+        "order": [
+          1,
+          0,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          7
+        ],
+        "trend": "n"
+      }
+    },
+    "test_sarima_configuration": {
+      "candidate_id": "sarima_101_011_7",
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "trend": "n"
+    }
+  },
+  "validation_results": [
+    {
+      "n_observations": 28,
+      "mae": 13374.392857142857,
+      "rmse": 19590.44321583504,
+      "mape_pct": 12.352005837388859,
+      "split": "validation",
+      "method": "SeasonalNaive",
+      "candidate_id": "seasonal_naive",
+      "window_count": 4,
+      "fit_and_forecast_seconds": 8.208400322473608e-05,
+      "status": "ok"
+    },
+    {
+      "n_observations": 28,
+      "mae": 12373.544808382148,
+      "rmse": 20080.697929945825,
+      "mape_pct": 11.732724748241589,
+      "split": "validation",
+      "method": "SARIMA",
+      "candidate_id": "sarima_011_011_7",
+      "window_count": 4,
+      "fit_and_forecast_seconds": 0.36932733399953577,
+      "status": "ok"
+    },
+    {
+      "n_observations": 28,
+      "mae": 10791.399583673416,
+      "rmse": 17566.74832117748,
+      "mape_pct": 10.241199373377594,
+      "split": "validation",
+      "method": "SARIMA",
+      "candidate_id": "sarima_101_011_7",
+      "window_count": 4,
+      "fit_and_forecast_seconds": 0.3956414579988632,
+      "status": "ok",
+      "selection_role": "selected_by_validation_mae"
+    },
+    {
+      "n_observations": 28,
+      "mae": 12350.175437791939,
+      "rmse": 20093.314632007336,
+      "mape_pct": 11.71301965428562,
+      "split": "validation",
+      "method": "SARIMA",
+      "candidate_id": "sarima_111_011_7",
+      "window_count": 4,
+      "fit_and_forecast_seconds": 0.5800748330002534,
+      "status": "ok"
+    },
+    {
+      "n_observations": 28,
+      "mae": 12740.12288695421,
+      "rmse": 21617.431974073155,
+      "mape_pct": 12.16396896454446,
+      "split": "validation",
+      "method": "SARIMA",
+      "candidate_id": "sarima_011_110_7",
+      "window_count": 4,
+      "fit_and_forecast_seconds": 0.19237849999626633,
+      "status": "ok"
+    }
+  ],
+  "test_results": [
+    {
+      "n_observations": 28,
+      "mae": 26594.178571428572,
+      "rmse": 35254.57777215403,
+      "mape_pct": 27.009532446467905,
+      "split": "test",
+      "method": "SeasonalNaive",
+      "candidate_id": "seasonal_naive",
+      "window_count": 4,
+      "fit_and_forecast_seconds": 6.79990007483866e-05,
+      "status": "ok",
+      "selection_role": "baseline"
+    },
+    {
+      "n_observations": 28,
+      "mae": 25099.08855463235,
+      "rmse": 31925.678985811424,
+      "mape_pct": 25.24305398531739,
+      "split": "test",
+      "method": "SARIMA",
+      "candidate_id": "sarima_101_011_7",
+      "window_count": 4,
+      "fit_and_forecast_seconds": 0.4123913760013238,
+      "status": "ok",
+      "selection_role": "best_sarima_by_validation_mae"
+    }
+  ],
+  "selection": {
+    "selected_model": "SARIMA",
+    "selected_candidate_id": "sarima_101_011_7",
+    "criterion": "validation_mae",
+    "selected_validation_mae": 10791.399583673416,
+    "best_sarima_candidate_id": "sarima_101_011_7"
+  },
+  "future_forecast": [
+    {
+      "date": "2025-01-01T00:00:00",
+      "forecast": 86089.80609483531,
+      "lower_95": 63093.182994388466,
+      "upper_95": 109086.42919528215,
+      "forecast_type": "future_forecast",
+      "model": "SARIMA",
+      "observed_demand": null
+    },
+    {
+      "date": "2025-01-02T00:00:00",
+      "forecast": 100315.1825443736,
+      "lower_95": 70922.75303681035,
+      "upper_95": 129707.61205193686,
+      "forecast_type": "future_forecast",
+      "model": "SARIMA",
+      "observed_demand": null
+    },
+    {
+      "date": "2025-01-03T00:00:00",
+      "forecast": 106138.30057021673,
+      "lower_95": 72973.08110843739,
+      "upper_95": 139303.52003199607,
+      "forecast_type": "future_forecast",
+      "model": "SARIMA",
+      "observed_demand": null
+    },
+    {
+      "date": "2025-01-04T00:00:00",
+      "forecast": 108217.17972085881,
+      "lower_95": 72633.79298565941,
+      "upper_95": 143800.5664560582,
+      "forecast_type": "future_forecast",
+      "model": "SARIMA",
+      "observed_demand": null
+    },
+    {
+      "date": "2025-01-05T00:00:00",
+      "forecast": 90688.59613861243,
+      "lower_95": 53496.1566473066,
+      "upper_95": 127881.03562991825,
+      "forecast_type": "future_forecast",
+      "model": "SARIMA",
+      "observed_demand": null
+    },
+    {
+      "date": "2025-01-06T00:00:00",
+      "forecast": 89260.22106706159,
+      "lower_95": 50974.968190505315,
+      "upper_95": 127545.47394361786,
+      "forecast_type": "future_forecast",
+      "model": "SARIMA",
+      "observed_demand": null
+    },
+    {
+      "date": "2025-01-07T00:00:00",
+      "forecast": 95827.63962387381,
+      "lower_95": 56790.99005358833,
+      "upper_95": 134864.2891941593,
+      "forecast_type": "future_forecast",
+      "model": "SARIMA",
+      "observed_demand": null
+    }
+  ],
+  "visualizations": {
+    "historical_daily_demand": "./results/forecasting/figures/historical_daily_demand.json",
+    "actual_vs_predicted_test_demand": "./results/forecasting/figures/actual_vs_predicted_test_demand.json",
+    "seven_day_future_forecast": "./results/forecasting/figures/seven_day_future_forecast.json"
+  },
+  "metrics_definitions": {
+    "mae": "Mean absolute error in trips",
+    "rmse": "Root mean squared error in trips; larger errors receive more weight",
+    "mape_pct": "Mean absolute percentage error over non-zero observed days"
+  },
+  "limitations": [
+    "The forecast uses only daily pickup counts and a short 2024 history; it does not include holidays, weather, events, or exogenous drivers.",
+    "Validation and December test metrics use four complete, non-overlapping seven-day windows; trailing partial calendar days are excluded so all reported windows have the same horizon.",
+    "The SARIMA interval is model-based and does not include structural or data-source uncertainty.",
+    "The selected model is optimized for validation MAE and may not be best for other horizons or years."
+  ],
+  "resource_usage": {
+    "wall_time_seconds": 4.482514874998742,
+    "max_rss_mb_process": 1723.5625,
+    "start_resource_budget": {
+      "project_disk_usage_bytes": 3426362020,
+      "project_disk_usage_gib": 3.1910482980310917,
+      "project_disk_budget_bytes": 16106127360,
+      "project_disk_budget_gib": 15.0,
+      "filesystem_free_bytes": 47680319488,
+      "filesystem_free_gib": 44.405757904052734,
+      "duckdb_memory_limit": "3GB",
+      "duckdb_temp_directory_limit_bytes": 5368709120,
+      "duckdb_temp_directory_limit": "5GB"
+    },
+    "end_resource_budget": {
+      "project_disk_usage_bytes": 3426359927,
+      "project_disk_usage_gib": 3.191046348772943,
+      "project_disk_budget_bytes": 16106127360,
+      "project_disk_budget_gib": 15.0,
+      "filesystem_free_bytes": 47670837248,
+      "filesystem_free_gib": 44.39692687988281,
+      "duckdb_memory_limit": "3GB",
+      "duckdb_temp_directory_limit_bytes": 5368709120,
+      "duckdb_temp_directory_limit": "5GB"
+    },
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit": "5GB",
+    "duckdb_threads": 2
+  },
+  "raw_files_unchanged": true,
+  "artifacts": {
+    "daily_demand": "./results/forecasting/daily_demand.csv",
+    "forecast_metrics": "./results/forecasting/forecast_metrics.csv",
+    "rolling_forecasts": "./results/forecasting/rolling_forecasts.csv",
+    "model_configurations": "./results/forecasting/model_configurations.json",
+    "future_forecast": "./results/forecasting/future_forecast.csv"
+  },
+  "status": "PASS"
+}

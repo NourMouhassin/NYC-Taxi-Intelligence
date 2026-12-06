@@ -1,0 +1,87 @@
+{
+  "pipeline": "sprint4_ml",
+  "started_at_utc": "2026-12-06T16:20:21.625738+00:00",
+  "finished_at_utc": "2026-12-06T16:24:08.948191+00:00",
+  "wall_time_seconds": 227.31881758300005,
+  "max_rss_mb_process": 832.234375,
+  "start_resource_budget": {
+    "project_disk_usage_bytes": 3396662570,
+    "project_disk_usage_gib": 3.163388529792428,
+    "project_disk_budget_bytes": 16106127360,
+    "project_disk_budget_gib": 15.0,
+    "filesystem_free_bytes": 47584714752,
+    "filesystem_free_gib": 44.31671905517578,
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit_bytes": 5368709120,
+    "duckdb_temp_directory_limit": "5GB"
+  },
+  "end_resource_budget": {
+    "project_disk_usage_bytes": 3396662651,
+    "project_disk_usage_gib": 3.1633886052295566,
+    "project_disk_budget_bytes": 16106127360,
+    "project_disk_budget_gib": 15.0,
+    "filesystem_free_bytes": 47580573696,
+    "filesystem_free_gib": 44.312862396240234,
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit_bytes": 5368709120,
+    "duckdb_temp_directory_limit": "5GB"
+  },
+  "duckdb_memory_limit": "3GB",
+  "duckdb_temp_directory_limit": "5GB",
+  "duckdb_threads": 2,
+  "duckdb_temp_directory": "./data/processed/.duckdb_tmp/run-9634-b9c5777a9efe405db2b1af9f39ed6457",
+  "temporary_cleanup": {
+    "temporary_directory": "./data/processed/.duckdb_tmp/run-9634-b9c5777a9efe405db2b1af9f39ed6457",
+    "removed_paths": [],
+    "removed_bytes": 0,
+    "removed_gib": 0.0
+  },
+  "raw_sha256_unchanged": true,
+  "raw_sha256_before": {
+    "yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "yellow_tripdata_2024-02.parquet": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+    "yellow_tripdata_2024-03.parquet": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+    "yellow_tripdata_2024-04.parquet": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+    "yellow_tripdata_2024-05.parquet": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+    "yellow_tripdata_2024-06.parquet": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+    "yellow_tripdata_2024-07.parquet": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+    "yellow_tripdata_2024-08.parquet": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+    "yellow_tripdata_2024-09.parquet": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+    "yellow_tripdata_2024-10.parquet": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+    "yellow_tripdata_2024-11.parquet": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+    "yellow_tripdata_2024-12.parquet": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78"
+  },
+  "raw_sha256_after": {
+    "yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "yellow_tripdata_2024-02.parquet": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+    "yellow_tripdata_2024-03.parquet": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+    "yellow_tripdata_2024-04.parquet": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+    "yellow_tripdata_2024-05.parquet": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+    "yellow_tripdata_2024-06.parquet": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+    "yellow_tripdata_2024-07.parquet": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+    "yellow_tripdata_2024-08.parquet": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+    "yellow_tripdata_2024-09.parquet": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+    "yellow_tripdata_2024-10.parquet": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+    "yellow_tripdata_2024-11.parquet": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+    "yellow_tripdata_2024-12.parquet": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78"
+  },
+  "selected_model": "RandomForestRegressor",
+  "artifact_paths": {
+    "model_metrics": "./results/ml/model_metrics.csv",
+    "model_configurations": "./results/ml/model_configurations.json",
+    "feature_availability": "./results/ml/feature_availability.csv",
+    "sampling_report": "./results/ml/sampling_report.json",
+    "subgroup_metrics": "./results/ml/subgroup_metrics.csv",
+    "feature_importance": "./results/ml/feature_importance.csv",
+    "selected_model": "./results/ml/selected_model.joblib",
+    "figures": {
+      "model_performance_comparison": "./results/ml/figures/model_performance_comparison.json",
+      "actual_vs_predicted": "./results/ml/figures/actual_vs_predicted.json",
+      "residual_distribution": "./results/ml/figures/residual_distribution.json",
+      "residuals_vs_predicted": "./results/ml/figures/residuals_vs_predicted.json",
+      "feature_importance": "./results/ml/figures/feature_importance.json",
+      "prediction_errors_by_borough": "./results/ml/figures/prediction_errors_by_borough.json",
+      "airport_vs_non_airport": "./results/ml/figures/airport_vs_non_airport.json"
+    }
+  }
+}

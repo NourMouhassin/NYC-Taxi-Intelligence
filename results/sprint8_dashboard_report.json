@@ -1,0 +1,39 @@
+{
+  "pipeline": "sprint8_dashboard",
+  "status": "PASS",
+  "generated_at_utc": "2026-12-06T17:27:20.204257+00:00",
+  "dashboard_path": "dashboard.html",
+  "file_size_bytes": 9091037,
+  "figure_count": 14,
+  "sections": [
+    "business_analytics",
+    "machine_learning",
+    "temporal_forecasting",
+    "spatial_clustering",
+    "weather_bonus"
+  ],
+  "overview": {
+    "total_trips": 41169664,
+    "net_recorded_amount": 1145866851.6598127,
+    "geographic_zones": 263,
+    "fare_model": "RandomForestRegressor (deeper)",
+    "fare_mae": 3.951629087580737
+  },
+  "runtime_seconds": 0.213613,
+  "resource_usage": {
+    "max_rss_mb_process": 174.1875,
+    "project_disk_usage_bytes": 3438035646,
+    "project_disk_usage_gib": 3.20192020945251,
+    "project_disk_budget_gib": 15.0,
+    "filesystem_free_gib": 45.46220779418945,
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit": "5GB"
+  },
+  "offline_contract": {
+    "plotly_bundle_count": 1,
+    "external_script_tags": false,
+    "network_calls": false,
+    "validation_note": "The application code embeds cached data and calls Plotly.newPlot only; Plotly's embedded library text is not treated as an application network call."
+  },
+  "team_members_placeholder": false
+}

@@ -1,0 +1,44 @@
+# Local environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# macOS metadata
+.DS_Store
+
+# Download partials and temporary files
+*.part
+*.tmp
+*.download
+
+# Large raw datasets and extracted geospatial artifacts
+data/raw/*.parquet
+data/raw/*.zip
+data/raw/*.csv
+data/raw/taxi_zones/
+
+# Large processed feature partitions and local DuckDB spill/database files
+data/processed/
+
+# Local/generated analysis outputs (keep small manifests and inventory files)
+results/*.html
+results/*.png
+results/*.jpg
+results/eda/
+results/*.csv.tmp
+
+# Local notebook execution checkpoints and logs
+*.log
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+*_secrets.*

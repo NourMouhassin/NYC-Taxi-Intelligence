@@ -1,0 +1,14 @@
+feature,dtype_role,availability_stage,allowed_for_model,note
+PULocationID,categorical,dispatch / pickup,True,Pickup zone is known when the meter is engaged.
+DOLocationID,categorical,pre-trip proxy,True,Recorded dropoff zone is used as an intended-destination proxy; this assumes the destination is known before dispatch.
+pickup_hour,numeric,pickup timestamp,True,Local hour derived from the supplied TLC pickup timestamp.
+pickup_weekday,numeric,pickup timestamp,True,ISO weekday derived from the supplied pickup timestamp.
+pickup_month,numeric,pickup timestamp,True,Calendar month derived from the supplied pickup timestamp.
+is_weekend,numeric,pickup timestamp,True,Derived from ISO weekday.
+pickup_hour_sin,numeric,pickup timestamp,True,Cyclical hour encoding; preserves adjacency of 23:00 and 00:00.
+pickup_hour_cos,numeric,pickup timestamp,True,Cyclical hour encoding.
+pickup_weekday_sin,numeric,pickup timestamp,True,Cyclical weekday encoding.
+pickup_weekday_cos,numeric,pickup timestamp,True,Cyclical weekday encoding.
+pickup_month_sin,numeric,pickup timestamp,True,Cyclical month encoding.
+pickup_month_cos,numeric,pickup timestamp,True,Cyclical month encoding.
+centroid_distance_km,numeric,pre-trip proxy,True,"Straight-line distance between official zone centroids in EPSG:2263, expressed in km; it approximates rather than measures road distance."

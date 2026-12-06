@@ -1,0 +1,20 @@
+column,dtype,row_count,non_null_count,missing_count,missing_percentage,distinct_count,distinct_count_method,min_value,max_value
+VendorID,int32,41169720,41169720,0,0.0,4,exact,1,7
+tpep_pickup_datetime,timestamp[us],41169720,41169720,0,0.0,27500086,approximate_hyperloglog,2002-12-31 16:46:07,2026-06-26 23:53:12
+tpep_dropoff_datetime,timestamp[us],41169720,41169720,0,0.0,26119874,approximate_hyperloglog,2002-12-31 17:24:07,2026-06-27 20:59:10
+passenger_count,int64,41169720,37078488,4091232,9.937478321445955,11,approximate_hyperloglog,0,9
+trip_distance,double,41169720,41169720,0,0.0,8467,approximate_hyperloglog,0.0,398608.62
+RatecodeID,int64,41169720,37078488,4091232,9.937478321445955,7,exact,1,99
+store_and_fwd_flag,large_string,41169720,37078488,4091232,9.937478321445955,2,exact,N,Y
+PULocationID,int32,41169720,41169720,0,0.0,263,exact,1,265
+DOLocationID,int32,41169720,41169720,0,0.0,262,exact,1,265
+payment_type,int64,41169720,41169720,0,0.0,6,exact,0,5
+fare_amount,double,41169720,41169720,0,0.0,19284,approximate_hyperloglog,-2261.2,335544.44
+extra,double,41169720,41169720,0,0.0,145,approximate_hyperloglog,-9.25,65.99
+mta_tax,double,41169720,41169720,0,0.0,27,approximate_hyperloglog,-0.5,41.3
+tip_amount,double,41169720,41169720,0,0.0,6720,approximate_hyperloglog,-300.0,999.99
+tolls_amount,double,41169720,41169720,0,0.0,3569,approximate_hyperloglog,-140.63,1702.88
+improvement_surcharge,double,41169720,41169720,0,0.0,7,approximate_hyperloglog,-1.0,2.0
+total_amount,double,41169720,41169720,0,0.0,42764,approximate_hyperloglog,-2265.45,335550.94
+congestion_surcharge,double,41169720,37078488,4091232,9.937478321445955,9,approximate_hyperloglog,-2.5,2.52
+Airport_fee,double,41169720,37078488,4091232,9.937478321445955,4,approximate_hyperloglog,-1.75,1.75

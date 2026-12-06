@@ -1,0 +1,38 @@
+{
+  "pipeline": "sprint6_clustering",
+  "started_at_utc": "2026-12-06T17:14:58.194897+00:00",
+  "finished_at_utc": "2026-12-06T17:14:59.788745+00:00",
+  "wall_time_seconds": 1.5932812499995634,
+  "max_rss_mb_process": 1723.5625,
+  "start_resource_budget": {
+    "project_disk_usage_bytes": 3426359974,
+    "project_disk_usage_gib": 3.191046392545104,
+    "project_disk_budget_bytes": 16106127360,
+    "project_disk_budget_gib": 15.0,
+    "filesystem_free_bytes": 47711207424,
+    "filesystem_free_gib": 44.43452453613281,
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit_bytes": 5368709120,
+    "duckdb_temp_directory_limit": "5GB"
+  },
+  "end_resource_budget": {
+    "project_disk_usage_bytes": 3426359851,
+    "project_disk_usage_gib": 3.1910462779924273,
+    "project_disk_budget_bytes": 16106127360,
+    "project_disk_budget_gib": 15.0,
+    "filesystem_free_bytes": 47709601792,
+    "filesystem_free_gib": 44.43302917480469,
+    "duckdb_memory_limit": "3GB",
+    "duckdb_temp_directory_limit_bytes": 5368709120,
+    "duckdb_temp_directory_limit": "5GB"
+  },
+  "temporary_directory_bytes": 0,
+  "raw_rescan_performed": false,
+  "artifacts": [
+    "./results/clustering/zone_clusters.csv",
+    "./results/clustering/cluster_summary.csv",
+    "./results/clustering/parameter_comparison.csv",
+    "./results/clustering/model_configurations.json",
+    "./results/clustering/clustering_report.json"
+  ]
+}
