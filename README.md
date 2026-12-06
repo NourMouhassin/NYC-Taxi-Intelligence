@@ -374,3 +374,7 @@ python -m jupyter nbconvert --to notebook --execute 'Mouhassin notebook.ipynb' \
 The Sprint 2–8 implementation is **PASS** when the raw files are present, targeted tests are green, all reconciliation checks pass, the notebook JSON is valid, and the forecasting, clustering, weather, and dashboard reports are generated. Sprint 8 is validated by checking all required sections, cached result values, one embedded Plotly bundle, zero external script tags, and no `fetch`/XHR network calls. The notebook main function builds the dashboard with `launch_dashboard=False` by default and supports an explicit non-blocking browser launch.
 
 The public repository is [NourMouhassin/NYC-Taxi-Intelligence](https://github.com/NourMouhassin/NYC-Taxi-Intelligence).
+
+## Final academic presentation
+
+The completed five-minute presentation is [`Mouhassin slides.pdf`](Mouhassin%20slides.pdf), with the timed three-person script in [`ORAL_SCRIPT.md`](ORAL_SCRIPT.md). It contains eight 16:9 slides covering the KDD workflow, all four queries, the weather bonus, limitations, and the published repository. No instructor approval is claimed.

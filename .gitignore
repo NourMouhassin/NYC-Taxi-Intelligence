@@ -42,3 +42,7 @@ results/*.csv.tmp
 credentials*.json
 secrets*.json
 *_secrets.*
+
+# Local packaging artifacts outside the published project
+NYC-Taxi-Intelligence/
+sprint11_presentation.py

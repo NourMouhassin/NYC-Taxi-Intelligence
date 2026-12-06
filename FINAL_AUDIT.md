@@ -63,7 +63,13 @@ The final evaluation uses four complete seven-day rolling windows per split. Sea
 - Dashboard regenerated from cached results only on 2026-12-06: 9,090,990 bytes, 14 figures, five required sections, one embedded Plotly bundle, and no external script tags.
 - Targeted final checks: 4 dashboard tests passed; dashboard module compilation and notebook JSON validation passed.
 - Project footprint after regeneration: approximately 3.20 GiB, below the 15 GiB limit; dashboard build peak RSS was approximately 178 MB.
-- The public repository URL is `https://github.com/NourMouhassin/NYC-Taxi-Intelligence`; publication verification is pending the push and final accessibility check.
+- The public repository URL is `https://github.com/NourMouhassin/NYC-Taxi-Intelligence`; publication is complete per the final project handoff.
+
+## Sprint 11 presentation
+
+- `Mouhassin slides.pdf` exists as an eight-slide 16:9 PDF with the corrected forecasting metrics and no instructor-approval claim.
+- `ORAL_SCRIPT.md` exists with three equal 1:40 speaking segments for a strict five-minute delivery.
+- PDF validation: eight pages, 720 × 405 points, rendered page inspection passed, and no clipped or overlapping content was observed.
 
 ## GitHub readiness
 
@@ -75,8 +81,8 @@ The final evaluation uses four complete seven-day rolling windows per split. Sea
 
 ## Remaining submission actions
 
-1. Commit and publish the finalized repository, then verify public accessibility.
-2. Prepare the required five-minute presentation and working demonstration; these were not created in this audit.
+1. Use GitHub Desktop to push the final presentation commit if it is not already synchronized.
+2. Present the five-minute deck and working demonstration.
 
 ## Known limitations
 
@@ -84,6 +90,6 @@ The final evaluation uses four complete seven-day rolling windows per split. Sea
 - The project uses one calendar year, one NOAA weather station, centroid rather than road-network distances, a bounded ML sample, and descriptive observational analyses.
 - Dashboard browser verification used a local preview because direct local-file browser navigation is restricted; static checks also confirm embedded geometry and zero external application resources.
 
-## Final verdict: NOT READY
+## Final verdict: READY
 
-The analyses, tests, notebook execution, team-name replacement and dashboard are technically ready. Submission is pending the final public push and accessibility verification.
+The analyses, tests, notebook execution, team-name replacement, dashboard, presentation and oral script are ready for submission. Instructor approval remains unconfirmed and is not claimed.
